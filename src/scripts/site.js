@@ -1,14 +1,13 @@
 /* ==========================================================================
    LA TABLE DES COTEAUX — Interactions
-   JavaScript natif, sans dépendance ni étape de build.
+   JavaScript natif, regroupé par Astro au build.
    Sommaire :
      1. Menu de navigation mobile (burger)
      2. En-tête au défilement & lien de navigation actif
      3. Apparition des contenus au défilement
-     4. La carte chargée depuis menu.json
-     5. Fenêtre « Mentions légales »
-     6. Année dynamique du pied de page
-     7. Gestion du focus après un clic sur une ancre interne
+     4. Fenêtre « Mentions légales »
+     5. Année dynamique du pied de page
+     6. Gestion du focus après un clic sur une ancre interne
    ========================================================================== */
 (() => {
   'use strict';
@@ -227,212 +226,7 @@
   }
 
   /* ========================================================================
-     4. LA CARTE (menu.json)
-     Les catégories, plats, descriptions, prix et menus vivent dans menu.json.
-     Le rendu crée des nœuds DOM et n'écrit les textes qu'avec textContent
-     (aucun HTML interprété). En cas d'échec (réseau, JSON invalide, structure
-     inattendue), un message clair avec le numéro de téléphone remplace la carte.
-     Indépendance : l'observation des animations (section 3) est déjà armée et
-     ce chargement asynchrone n'est pas attendu par elle ; les animations de la
-     page ne dépendent donc jamais de menu.json.
-     ======================================================================== */
-  const menuMount = doc.getElementById('carte-contenu');
-
-  if (menuMount) {
-    const CARTE_URL = 'menu.json';
-    const TELEPHONE_HREF = 'tel:+33353010000';
-    const TELEPHONE_TEXTE = '03\u00a053\u00a001\u00a000\u00a000';
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-
-    /** Crée un élément avec sa classe et, si fourni, un texte inséré via textContent. */
-    const creerElement = (balise, classe, texte) => {
-      const element = doc.createElement(balise);
-      if (classe) element.className = classe;
-      if (texte !== undefined) element.textContent = texte;
-      return element;
-    };
-
-    /** Ajoute plusieurs enfants en insérant un saut de ligne entre eux (texte brut lisible). */
-    const ajouterEnfants = (parent, ...enfants) => {
-      enfants.forEach((enfant, index) => {
-        if (index > 0) parent.appendChild(doc.createTextNode('\n'));
-        parent.appendChild(enfant);
-      });
-    };
-
-    /** Icône du sprite SVG inline (même rendu que dans le HTML statique). */
-    const creerIcone = (id) => {
-      const svg = doc.createElementNS(SVG_NS, 'svg');
-      svg.setAttribute('class', 'icon btn__icon');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.setAttribute('focusable', 'false');
-      const use = doc.createElementNS(SVG_NS, 'use');
-      use.setAttribute('href', `#${id}`);
-      svg.appendChild(use);
-      return svg;
-    };
-
-    const formatPrix = (prix) => `${prix}\u00a0€`;
-
-    /** Lien d'appel du message de repli (même style que les boutons du site). */
-    const creerLienTelephone = () => {
-      const lien = creerElement('a', 'btn btn--primary menu-fallback__call');
-      lien.setAttribute('href', TELEPHONE_HREF);
-      lien.setAttribute('aria-label', 'Appeler le restaurant au 03 53 01 00 00');
-      lien.append(creerIcone('icon-phone'), creerElement('span', '', `Appeler le ${TELEPHONE_TEXTE}`));
-      return lien;
-    };
-
-    /* --- Validation des données : toute anomalie déclenche le message de repli --- */
-    const estTexte = (valeur) => typeof valeur === 'string' && valeur.trim() !== '';
-    const estPrix = (valeur) => typeof valeur === 'number' && Number.isFinite(valeur) && valeur >= 0;
-
-    /** Vérifie la structure complète de menu.json avant de toucher au DOM. */
-    const estCarteValide = (carte) => {
-      if (!carte || typeof carte !== 'object' || Array.isArray(carte)) return false;
-      if (!Array.isArray(carte.groupes) || carte.groupes.length === 0) return false;
-      if (!Array.isArray(carte.formules)) return false;
-
-      const ids = new Set();
-      const groupesValides = carte.groupes.every((groupe) => {
-        if (!groupe || typeof groupe !== 'object') return false;
-        if (!estTexte(groupe.id) || !/^[a-z0-9-]+$/.test(groupe.id) || ids.has(groupe.id)) return false;
-        ids.add(groupe.id);
-        return (
-          estTexte(groupe.titre) &&
-          estTexte(groupe.note) &&
-          Array.isArray(groupe.plats) &&
-          groupe.plats.length > 0 &&
-          groupe.plats.every(
-            (plat) => plat && estTexte(plat.nom) && estTexte(plat.description) && estPrix(plat.prix)
-          )
-        );
-      });
-
-      const formulesValides = carte.formules.every(
-        (formule) => formule && estTexte(formule.nom) && estTexte(formule.detail) && estPrix(formule.prix)
-      );
-
-      return groupesValides && formulesValides;
-    };
-
-    /* --- Construction du DOM (mêmes balises et classes que la maquette d'origine) --- */
-    /** Un plat : nom, filet pointillé décoratif, prix accessible et description. */
-    const construirePlat = (plat) => {
-      const item = creerElement('li', 'dish');
-      const ligne = creerElement('div', 'dish__line');
-      const nom = creerElement('h4', 'dish__name', plat.nom);
-      const filet = creerElement('span', 'dish__leader');
-      filet.setAttribute('aria-hidden', 'true');
-
-      const prix = creerElement('span', 'dish__price');
-      prix.append(creerElement('span', 'sr-only', 'Prix\u00a0: '), formatPrix(plat.prix));
-
-      ajouterEnfants(ligne, nom, filet, prix);
-      ajouterEnfants(item, ligne, creerElement('p', 'dish__desc', plat.description));
-      return item;
-    };
-
-    /** Une famille de plats (Entrées, Plats, Desserts…). */
-    const construireGroupe = (groupe) => {
-      const bloc = creerElement('section', 'menu-group');
-      const titreId = `carte-${groupe.id}`;
-      bloc.setAttribute('aria-labelledby', titreId);
-
-      const titre = creerElement('h3', 'menu-group__title', groupe.titre);
-      titre.id = titreId;
-
-      const liste = creerElement('ul', 'dish-list');
-      groupe.plats.forEach((plat) => liste.appendChild(construirePlat(plat)));
-
-      ajouterEnfants(bloc, titre, creerElement('p', 'menu-group__note', groupe.note), liste);
-      return bloc;
-    };
-
-    /** Un menu / une formule (nom, détail, prix). */
-    const construireFormule = (formule) => {
-      const bloc = creerElement('p', 'menu-formula');
-      ajouterEnfants(
-        bloc,
-        creerElement('strong', 'menu-formula__label', formule.nom),
-        creerElement('span', 'menu-formula__detail', formule.detail),
-        creerElement('strong', 'menu-formula__price', formatPrix(formule.prix))
-      );
-      return bloc;
-    };
-
-    /** Assemble la carte complète dans un fragment (un seul ajout au DOM). */
-    const rendreCarte = (carte) => {
-      const fragment = doc.createDocumentFragment();
-      const grille = creerElement('div', 'menu-grid');
-      ajouterEnfants(grille, ...carte.groupes.map(construireGroupe));
-      fragment.appendChild(grille);
-
-      if (carte.formules.length > 0) {
-        const formules = creerElement('div', 'menu-formulas');
-        ajouterEnfants(formules, ...carte.formules.map(construireFormule));
-        fragment.appendChild(formules);
-      }
-
-      menuMount.replaceChildren(fragment);
-    };
-
-    /* --- États de l'interface : chargement et erreur --- */
-    /** Pendant le chargement : un texte discret, annoncé aux lecteurs d'écran. */
-    const afficherChargement = () => {
-      const message = creerElement('p', 'menu-status', 'Chargement de la carte…');
-      message.setAttribute('role', 'status');
-      menuMount.replaceChildren(message);
-    };
-
-    /** En cas d'échec : message clair + numéro de téléphone cliquable. */
-    const afficherErreurCarte = () => {
-      const bloc = creerElement('div', 'menu-fallback');
-      bloc.setAttribute('role', 'alert');
-      ajouterEnfants(
-        bloc,
-        creerElement('p', 'menu-fallback__title', 'La carte n’a pas pu être chargée.'),
-        creerElement(
-          'p',
-          'menu-fallback__text',
-          `Le détail des plats et des menus est momentanément indisponible. Appelez-nous au ${TELEPHONE_TEXTE} : nous vous renseignerons avec plaisir.`
-        ),
-        creerLienTelephone()
-      );
-      menuMount.replaceChildren(bloc);
-    };
-
-    /** Charge menu.json puis rend la carte ; toute anomalie bascule sur le repli. */
-    const chargerCarte = async () => {
-      menuMount.setAttribute('aria-busy', 'true');
-      afficherChargement();
-
-      try {
-        if (typeof window.fetch !== 'function') throw new Error('fetch indisponible');
-
-        const reponse = await window.fetch(CARTE_URL, { headers: { Accept: 'application/json' } });
-        if (!reponse.ok) throw new Error(`Réponse HTTP ${reponse.status}`);
-
-        const carte = await reponse.json();
-        if (!estCarteValide(carte)) throw new Error('Structure de menu.json invalide');
-
-        rendreCarte(carte);
-      } catch (erreur) {
-        // Diagnostic pour le développeur ; le visiteur voit le message de repli avec le téléphone.
-        console.error('La carte n’a pas pu être chargée :', erreur);
-        afficherErreurCarte();
-      } finally {
-        menuMount.setAttribute('aria-busy', 'false');
-      }
-    };
-
-    // Volontairement non attendu : la suite du script (et les animations déjà armées)
-    // ne dépend pas de la réponse de menu.json.
-    chargerCarte();
-  }
-
-  /* ========================================================================
-     5. FENÊTRE « MENTIONS LÉGALES »
+     4. FENÊTRE « MENTIONS LÉGALES »
      ======================================================================== */
   const legalDialog = doc.getElementById('mentions-legales');
   const legalOpeners = Array.from(doc.querySelectorAll('[data-open-legal]'));
@@ -473,7 +267,7 @@
   }
 
   /* ========================================================================
-     6. ANNÉE DYNAMIQUE DU PIED DE PAGE
+     5. ANNÉE DYNAMIQUE DU PIED DE PAGE
      ======================================================================== */
   const yearElement = doc.getElementById('annee');
   if (yearElement) {
@@ -481,7 +275,7 @@
   }
 
   /* ========================================================================
-     7. FOCUS APRÈS UN CLIC SUR UNE ANCRE INTERNE
+     6. FOCUS APRÈS UN CLIC SUR UNE ANCRE INTERNE
      ======================================================================== */
   doc.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');

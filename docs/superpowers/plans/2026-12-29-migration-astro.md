@@ -436,7 +436,14 @@ Créer `/tmp/opencode/astro_menu_parity.py` :
 - construire un instantané récursif de `#carte-contenu` : balise, `id`, classes (dans l'ordre), attributs `aria-labelledby`/`aria-hidden`/`href` des `<use>` uniquement (donc ignorer `aria-busy`, état d'exécution de l'ancien script), texte normalisé (`\s+` → un espace, trim) des nœuds texte non vides ; ignorer les nœuds texte uniquement blancs et les commentaires ;
 - assertions : instantanés strictement égaux ; 3 `.menu-group`, 12 `.dish`, 2 `.menu-formula` ; `.dish__price .sr-only` textContent === `'Prix\u00a0: '` ; prix du premier plat === `'Prix\u00a0: 12\u00a0€'` ; `aria-labelledby` des groupes = `carte-entrees`, `carte-plats`, `carte-desserts`.
 
-Run : lancer les deux serveurs (`with_server.py` avec `--server "python3 -m http.server 4301 --bind 127.0.0.1"` depuis `/tmp/opencode/ref-main` et `--server "python3 -m http.server 4302 -d dist --bind 127.0.0.1"` depuis le projet) puis `python3 /tmp/opencode/astro_menu_parity.py`. Attendu : 0 échec.
+Run : depuis la racine du projet, lancer les deux serveurs avec `with_server.py` puis le script :
+```bash
+python3 /home/djovideo/.config/opencode/skills/webapp-testing/scripts/with_server.py \
+  --server "python3 -m http.server 4301 --bind 127.0.0.1 -d /tmp/opencode/ref-main" --port 4301 \
+  --server "python3 -m http.server 4302 --bind 127.0.0.1 -d dist" --port 4302 \
+  -- python3 /tmp/opencode/astro_menu_parity.py
+```
+Attendu : 0 échec.
 
 - [ ] **Step 5 : Test sans JavaScript de la carte**
 
@@ -479,6 +486,7 @@ git commit -m "Render menu statically at build time"
 **Files:**
 - Create: `src/components/SiteHeader.astro`, `Hero.astro`, `Ribbon.astro`, `Story.astro`, `Hours.astro`, `Contact.astro`, `SiteFooter.astro`, `LegalDialog.astro`
 - Modify: `src/pages/index.astro` (assemblage complet)
+- Delete: `index.html` (ancienne page statique racine, devenue inutile)
 - Tests (hors dépôt) : `/tmp/opencode/astro_parity.py`, `/tmp/opencode/astro_audit.py`, `/tmp/opencode/astro_lighthouse.sh`
 
 **Interfaces:**
@@ -518,6 +526,8 @@ Aucun de ces composants n'a de prop ni de frontmatter (juste le gabarit HTML). C
 
 Importer les 8 composants + `MenuSection` + `BaseLayout` et produire la structure indiquée dans **Interfaces**, avec exactement les mêmes valeurs de `title`, `description`, `ogTitle`, `ogDescription` qu'à la tâche 3. Retirer le `<main>` provisoire.
 
+Supprimer l'ancienne page statique devenue inutile : `git rm index.html`. Vérifier que la racine ne contient plus ni `index.html`, ni `style.css`, ni `script.js`, ni `menu.json`, ni `fonts/` (tous déplacés ou supprimés).
+
 - [ ] **Step 3 : Construire et vérifier la parité DOM/texte complète**
 
 Run : `npm run build` (code 0, `dist/index.html`).
@@ -529,7 +539,14 @@ Créer `/tmp/opencode/astro_parity.py` (référence 4301, nouveau 4302) :
 - **Sans JavaScript** (`java_script_enabled=False`, 390×844) : 12 `.dish` et 2 `.menu-formula` visibles ; `#menu-principal` visible (`visibility: visible`, `opacity: 1`), `.nav-toggle` masqué (`display: none`), les 4 liens de navigation visibles ; tous les `[data-reveal]` ont `opacity: 1` (pas de contenu masqué) ; aucun `reveal-ready` sur `<html>`.
 - **Réseau/polices (avec JS)** : 0 requête externe ; 3 `.woff2` en 200 `font/woff2` ; aucun `menu.json` demandé ; `document.fonts` contient les faces chargées `Fraunces` (romain + italique) et `Manrope` ; `document.fonts.check('500 16px Fraunces')`, `check('italic 400 16px Fraunces')`, `check('400 16px Manrope')` vrais.
 
-Run : avec les deux serveurs (4301 + 4302), `python3 /tmp/opencode/astro_parity.py`. Attendu : 0 échec.
+Run : depuis la racine du projet, avec les deux serveurs :
+```bash
+python3 /home/djovideo/.config/opencode/skills/webapp-testing/scripts/with_server.py \
+  --server "python3 -m http.server 4301 --bind 127.0.0.1 -d /tmp/opencode/ref-main" --port 4301 \
+  --server "python3 -m http.server 4302 --bind 127.0.0.1 -d dist" --port 4302 \
+  -- python3 /tmp/opencode/astro_parity.py
+```
+Attendu : 0 échec.
 
 - [ ] **Step 4 : Audit fonctionnel et accessibilité (JS actif)**
 
@@ -541,6 +558,7 @@ Run : `python3 /tmp/opencode/astro_audit.py`. Attendu : 0 FAIL (noter le nombre 
 
 Run (même machine, serveurs 4301 et 4302 actifs) :
 ```bash
+mkdir -p /tmp/opencode/lighthouse
 npx --yes lighthouse http://127.0.0.1:4301/ --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/opencode/lighthouse/before.json --chrome-flags="--headless=new --no-sandbox"
 npx --yes lighthouse http://127.0.0.1:4302/ --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/opencode/lighthouse/after.json --chrome-flags="--headless=new --no-sandbox"
 ```
@@ -551,7 +569,7 @@ Analyser les JSON (script Python ou `jq`) : après ≥ avant sur performance/acc
 - [ ] **Step 6 : Commit**
 
 ```bash
-git add src/components src/pages/index.astro
+git add -A src/components src/pages/index.astro index.html
 git commit -m "Migrate page sections to Astro components"
 ```
 

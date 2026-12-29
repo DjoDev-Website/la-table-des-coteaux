@@ -1,3 +1,7 @@
-# Configuration Netlify : site 100 % statique, aucune compilation.
+# Configuration Netlify : build Astro et publication du dossier dist.
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

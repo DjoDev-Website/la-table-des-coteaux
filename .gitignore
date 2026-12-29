@@ -1,6 +1,17 @@
 # Captures de travail locales (volumineuses, hors dépôt)
 screenshot/
 
+# Dépendances, sorties de build et cache (préparation Astro / Node)
+node_modules/
+dist/
+.astro/
+.netlify/
+
+# Secrets d'environnement (ne jamais versionner ; exemple autorisé)
+.env
+.env.*
+!.env.example
+
 # Système et éditeurs
 .DS_Store
 Thumbs.db

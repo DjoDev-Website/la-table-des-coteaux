@@ -290,7 +290,7 @@ Puis reproduire le `<head>` de l'ancien `index.html` (lignes 2 à 45) avec :
 - les 3 `<link rel="preload" href="/fonts/...woff2" as="font" type="font/woff2" crossorigin>` (chemins absolus) ;
 - le script inline `no-js` avec `is:inline` : `<script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>` ;
 - le script client traité par Astro : `<script>import '../scripts/site.js';</script>` ;
-- le `<noscript>` avec le `<style is:inline>` identique (règles mobiles `.site-header__inner`, `.header-cta`, `.nav-toggle`, `.nav`) ;
+- le `<noscript>` avec le `<style is:inline>` identique (règles mobiles `.site-header__inner`, `.header-cta`, `.nav-toggle`, `.nav`), **à une adaptation près** : chaque sélecteur est préfixé `html ` (ex. `html .nav { … }`). Décision consignée (revue tâche 3) : Astro injecte le lien CSS compilé en fin de `<head>`, **après** le `<noscript>` ; à spécificité égale, les règles de base (`.nav` masqué, `.nav-toggle` affiché) l'emporteraient et vaincraient le repli mobile sans JavaScript. Le préfixe `html ` (spécificité (0,1,1) > (0,1,0)) restaure l'intention d'origine quel que soit l'ordre d'injection ;
 - pas de `<link rel="stylesheet" href="style.css">` manuel : l'import en frontmatter s'en charge.
 
 Puis `<body>` :

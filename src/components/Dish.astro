@@ -1,0 +1,19 @@
+---
+import { formatPrix } from '../lib/menu.js';
+
+interface Props {
+  nom: string;
+  description: string;
+  prix: number;
+}
+const { nom, description, prix } = Astro.props;
+---
+
+<li class="dish">
+  <div class="dish__line">
+    <h4 class="dish__name">{nom}</h4>
+    <span class="dish__leader" aria-hidden="true"></span>
+    <span class="dish__price"><span class="sr-only">{'Prix\u00a0: '}</span>{formatPrix(prix)}</span>
+  </div>
+  <p class="dish__desc">{description}</p>
+</li>

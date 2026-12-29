@@ -1,0 +1,52 @@
+---
+import { chargerCarte, formatPrix } from '../lib/menu.js';
+import Dish from './Dish.astro';
+const { groupes, formules } = chargerCarte();
+---
+
+<section class="section section--dark menu" id="carte" aria-labelledby="carte-titre">
+  <div class="container">
+    <header class="section-head section-head--center">
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> La carte</p>
+      <h2 class="section-title section-title--light" id="carte-titre">La carte <em>de saison</em></h2>
+      <p class="section-head__text">Une carte courte, qui change au fil des récoltes. Prix nets, service compris.</p>
+    </header>
+
+    <div class="menu-card" data-reveal style="--reveal-delay: 120ms">
+      <div class="menu-card__inner">
+        <div class="menu-card__ornament" aria-hidden="true">
+          <span></span>
+          <svg class="icon" focusable="false"><use href="#icon-spark"></use></svg>
+          <span></span>
+        </div>
+
+        <div class="menu-content" id="carte-contenu">
+          <div class="menu-grid">
+            {groupes.map((groupe) => (
+              <section class="menu-group" aria-labelledby={`carte-${groupe.id}`}>
+                <h3 class="menu-group__title" id={`carte-${groupe.id}`}>{groupe.titre}</h3>
+                <p class="menu-group__note">{groupe.note}</p>
+                <ul class="dish-list">
+                  {groupe.plats.map((plat) => <Dish nom={plat.nom} description={plat.description} prix={plat.prix} />)}
+                </ul>
+              </section>
+            ))}
+          </div>
+          {formules.length > 0 && (
+            <div class="menu-formulas">
+              {formules.map((formule) => (
+                <p class="menu-formula">
+                  <strong class="menu-formula__label">{formule.nom}</strong>
+                  <span class="menu-formula__detail">{formule.detail}</span>
+                  <strong class="menu-formula__price">{formatPrix(formule.prix)}</strong>
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <p class="menu__disclaimer">Carte fictive, renouvelée à chaque saison.</p>
+  </div>
+</section>

@@ -103,7 +103,7 @@ Les anciens fichiers à la racine (`index.html`, `style.css`, `script.js`, `menu
 
 Rôles et props :
 
-- **`BaseLayout.astro`** : `<html>`, `<head>` complet (métadonnées, favicon, préchargements, CSS, scripts, `<noscript>`), puis `<slot />`. Props : `title`, `description`, `ogTitle`, `ogDescription` (valeurs exactes actuelles fournies par `index.astro`). `IconSprite.astro` est rendu dans le layout, juste après l'ouverture de `<body>`.
+- **`BaseLayout.astro`** : `<html>`, `<head>` complet (métadonnées, favicon, préchargements, CSS, scripts, `<noscript>`), puis, dans `<body>` : le lien d'évitement `.skip-link` (premier élément focusable, comme aujourd'hui), `IconSprite.astro`, puis `<slot />`. Props : `title`, `description`, `ogTitle`, `ogDescription` (valeurs exactes actuelles fournies par `index.astro`).
 - **`index.astro`** : passe les métadonnées au layout, puis enchaîne les sections : `SiteHeader`, `<main>` avec `Hero`, `Ribbon`, `Story`, `MenuSection`, `Hours`, `Contact`, `SiteFooter`, `LegalDialog`. `IconSprite` n'est pas répété dans la page : il est rendu une fois par le layout.
 - **`Dish.astro`** : props `nom`, `description`, `prix` ; reproduit exactement le DOM d'un plat généré aujourd'hui.
 - **`MenuSection.astro`** : appelle `src/lib/menu.js` dans son frontmatter, rend le titre de section puis la carte.
@@ -200,6 +200,7 @@ Node 24 correspond au Node local (v24.18.0) et satisfait Astro (≥ 22.23.4 en v
 - Faut-il conserver ou non une ligne de commentaire dans le CSS déplacé ; seules les règles mortes listées en 4.2 sont supprimées.
 - Ajustements de syntaxe imposés par Astro 7 (compilateur plus strict sur le HTML) tant que le DOM affiché reste équivalent.
 - Pas de PR ouverte automatiquement ; le push de la branche suffit.
+- Outils de vérification : les scripts Playwright existants (hors dépôt, dans `/tmp/opencode`) sont adaptés et réutilisés ; aucun test ni devDependency n'est ajouté au dépôt.
 
 ## 6. Vérifications prévues (preuves avant de conclure)
 

@@ -1,12 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import Ribbon from '../components/Ribbon.astro';
+import Story from '../components/Story.astro';
 import MenuSection from '../components/MenuSection.astro';
+import Hours from '../components/Hours.astro';
+import Contact from '../components/Contact.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import LegalDialog from '../components/LegalDialog.astro';
 ---
+
 <BaseLayout
   title="La Table des Coteaux — Restaurant de saison en Champagne"
   description="La Table des Coteaux, restaurant fictif à Hautvillers en Champagne : cuisine de saison, carte et prix, horaires, adresse et contact. Site de démonstration."
   ogTitle="La Table des Coteaux — Restaurant fictif en Champagne"
   ogDescription="Une table de saison au cœur des vignes champenoises. Site de démonstration."
 >
-  <main id="contenu"><MenuSection /></main>
+  <SiteHeader />
+  <main id="contenu">
+    <Hero />
+    <Ribbon />
+    <Story />
+    <MenuSection />
+    <Hours />
+    <Contact />
+  </main>
+  <SiteFooter />
+  <LegalDialog />
 </BaseLayout>

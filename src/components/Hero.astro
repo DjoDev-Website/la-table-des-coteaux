@@ -1,0 +1,72 @@
+<!-- Hero.astro -->
+<section class="hero" id="accueil" aria-labelledby="hero-title">
+  <!-- Hero sans data-reveal : le titre, le texte et les boutons sont visibles
+       dès le premier affichage (aucune attente JavaScript) pour protéger le LCP. -->
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">
+        Restaurant de saison
+        <svg class="icon eyebrow__spark" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
+        Hautvillers, Champagne
+      </p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__title-line">La Table</span>
+        <span class="hero__title-line">des <em>Coteaux</em></span>
+      </h1>
+
+      <p class="hero__lead">
+        Une cuisine sincère et solaire, imaginée au rythme des saisons, à deux pas des vignes de la Montagne de Reims.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#carte">
+          Voir la carte
+          <svg class="icon btn__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
+        </a>
+        <a class="link-arrow" href="#horaires">
+          Horaires &amp; accès
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
+        </a>
+      </div>
+
+      <p class="hero__meta">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
+        Déjeuner &amp; dîner
+        <span class="hero__meta-sep" aria-hidden="true"></span>
+        Du mercredi au dimanche
+      </p>
+    </div>
+
+    <!-- Illustration 100 % CSS : une arche de vignes au coucher du soleil -->
+    <div class="hero__visual">
+      <div class="hero__art" role="img" aria-label="Illustration : un soleil doré se couche sur des coteaux de vignes en terrasses, dans une arche vert bouteille.">
+        <div class="hero__arch" aria-hidden="true">
+          <span class="hero__stars"></span>
+          <span class="hero__sun"></span>
+          <span class="hero__hill hero__hill--back"></span>
+          <span class="hero__hill hero__hill--mid"></span>
+          <span class="hero__hill hero__hill--front"></span>
+        </div>
+        <div class="hero__seal" aria-hidden="true">
+          <span>Depuis</span>
+          <strong>1987</strong>
+          <span>Hautvillers</span>
+        </div>
+        <div class="hero__note" aria-hidden="true">
+          <span class="hero__note-kicker">Carte de saison</span>
+          <span class="hero__note-title">Automne — Hiver</span>
+        </div>
+      </div>
+      <p class="hero__caption">
+        <span class="hero__caption-line" aria-hidden="true"></span>
+        Au cœur de la Montagne de Reims, entre Reims et Épernay.
+      </p>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#histoire" aria-label="Faire défiler jusqu'à notre histoire">
+    <span>Découvrir</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+</section>

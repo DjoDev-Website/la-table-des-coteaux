@@ -1,0 +1,82 @@
+<!-- Hours.astro -->
+<section class="section hours" id="horaires" aria-labelledby="horaires-titre">
+  <div class="container">
+    <header class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">03</span> Horaires &amp; adresse</p>
+        <h2 class="section-title" id="horaires-titre">Pousser la porte, <em>prendre le temps</em>.</h2>
+      </div>
+      <p class="section-head__text">
+        Au cœur du village, la salle regarde les coteaux et la terrasse s’ouvre dès que le soleil s’attarde. Voici comment nous trouver.
+      </p>
+    </header>
+
+    <div class="hours__grid">
+      <!-- Horaires -->
+      <article class="info-card info-card--hours" data-reveal aria-labelledby="horaires-card-titre">
+        <div class="info-card__head">
+          <span class="icon-badge" aria-hidden="true">
+            <svg class="icon" focusable="false"><use href="#icon-clock"></use></svg>
+          </span>
+          <div>
+            <p class="info-card__kicker">Quand venir</p>
+            <h3 id="horaires-card-titre">Horaires d’ouverture</h3>
+          </div>
+        </div>
+
+        <table class="hours-table">
+          <caption class="sr-only">Horaires d’ouverture de La Table des Coteaux</caption>
+          <thead class="sr-only">
+            <tr><th scope="col">Jour</th><th scope="col">Horaires</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mercredi au samedi</th>
+              <td><span>12&nbsp;h – 14&nbsp;h</span><span>19&nbsp;h – 21&nbsp;h&nbsp;30</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Dimanche</th>
+              <td><span>12&nbsp;h – 14&nbsp;h&nbsp;30</span><span class="hours-table__muted">Déjeuner uniquement</span></td>
+            </tr>
+            <tr class="is-closed">
+              <th scope="row">Lundi &amp; mardi</th>
+              <td><span>Fermé</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="info-card__note">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
+          Dernière commande 30 minutes avant la fermeture.
+        </p>
+      </article>
+
+      <!-- Adresse -->
+      <article class="info-card info-card--address" data-reveal style="--reveal-delay: 120ms" aria-labelledby="adresse-card-titre">
+        <div class="info-card__head">
+          <span class="icon-badge icon-badge--gold" aria-hidden="true">
+            <svg class="icon" focusable="false"><use href="#icon-pin"></use></svg>
+          </span>
+          <div>
+            <p class="info-card__kicker">Où nous trouver</p>
+            <h3 id="adresse-card-titre">La Table des Coteaux</h3>
+          </div>
+        </div>
+
+        <address class="address">
+          <p class="address__street">12 rue des Vignerons</p>
+          <p>51160 Hautvillers, France</p>
+          <p class="address__region">Montagne de Reims — à 15&nbsp;min d’Épernay, 25&nbsp;min de Reims.</p>
+        </address>
+
+        <ul class="address__list">
+          <li>Stationnement gratuit le long de la rue des Vignerons</li>
+          <li>Terrasse ombragée face aux vignes</li>
+          <li>Salle accessible aux personnes à mobilité réduite</li>
+        </ul>
+
+        <p class="address__coords" aria-hidden="true">49°05′ N — 3°56′ E</p>
+      </article>
+    </div>
+  </div>
+</section>

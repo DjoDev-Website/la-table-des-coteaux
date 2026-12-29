@@ -1,0 +1,10 @@
+# Captures de travail locales (volumineuses, hors dépôt)
+screenshot/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+.vscode/
+.idea/

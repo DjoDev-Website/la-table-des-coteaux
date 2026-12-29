@@ -1,0 +1,97 @@
+{
+  "groupes": [
+    {
+      "id": "entrees",
+      "titre": "Entrées",
+      "note": "Pour ouvrir l’appétit",
+      "plats": [
+        {
+          "nom": "Velouté de courge rôtie",
+          "description": "Noisettes torréfiées, crème de sauge, huile de pépins de courge.",
+          "prix": 12
+        },
+        {
+          "nom": "Œuf parfait des Coteaux",
+          "description": "Émulsion au champagne, truite fumée, pain au levain.",
+          "prix": 14
+        },
+        {
+          "nom": "Tartare de truite de la Marne",
+          "description": "Betterave chioggia, raifort, ciboulette.",
+          "prix": 15
+        },
+        {
+          "nom": "Feuilleté de champignons des bois",
+          "description": "Persil racine, jus de champignons, noisettes.",
+          "prix": 13
+        }
+      ]
+    },
+    {
+      "id": "plats",
+      "titre": "Plats",
+      "note": "Le cœur du repas",
+      "plats": [
+        {
+          "nom": "Suprême de volaille de la Marne",
+          "description": "Écrasé de pommes de terre à la truffe, jus corsé.",
+          "prix": 28
+        },
+        {
+          "nom": "Filet de truite, beurre blanc champenois",
+          "description": "Légumes racines rôtis, cresson.",
+          "prix": 26
+        },
+        {
+          "nom": "Épaule d’agneau confite 7 heures",
+          "description": "Fèves de maraîcher, menthe fraîche, jus au thym.",
+          "prix": 31
+        },
+        {
+          "nom": "Risotto crémeux aux champignons",
+          "description": "Parmesan affiné 24 mois, huile de noisette.",
+          "prix": 24
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "titre": "Desserts",
+      "note": "Pour finir en douceur",
+      "plats": [
+        {
+          "nom": "Baba au champagne",
+          "description": "Crème légère vanillée, zestes confits.",
+          "prix": 11
+        },
+        {
+          "nom": "Tarte fine aux pommes de Reims",
+          "description": "Caramel au beurre salé, glace crème fraîche.",
+          "prix": 10
+        },
+        {
+          "nom": "Chocolat grand cru, éclats de noisettes",
+          "description": "Cœur praliné, glace au lait malté.",
+          "prix": 12
+        },
+        {
+          "nom": "Sorbet poire & biscuit rose",
+          "description": "Biscuit rose de Reims, tuile croustillante.",
+          "prix": 9
+        }
+      ]
+    }
+  ],
+  "formules": [
+    {
+      "nom": "Menu Découverte",
+      "detail": "Entrée, plat & dessert",
+      "prix": 42
+    },
+    {
+      "nom": "Formule du déjeuner",
+      "detail": "Du mercredi au vendredi · entrée + plat ou plat + dessert",
+      "prix": 29
+    }
+  ]
+}

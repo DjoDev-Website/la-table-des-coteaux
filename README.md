@@ -22,7 +22,7 @@ npm run preview    # prévisualiser le build localement
 | --- | --- |
 | `src/pages/index.astro` | Page unique du site |
 | `src/layouts/BaseLayout.astro` | Gabarit HTML de base (`<head>`, polices, styles, script) |
-| `src/components/` | Une section = un composant (`Hero`, `Story`, `MenuSection`, `Hours`, `Contact`, `SiteHeader`, `SiteFooter`, etc.) + `Dish.astro` pour un plat et `MenuSection.astro` pour la carte |
+| `src/components/` | Une section = un composant (`Hero`, `Story`, `Hours`, `Contact`, `SiteHeader`, `SiteFooter`, etc.) + `Dish.astro` pour un plat et `MenuSection.astro` pour la carte |
 | `src/data/menu.json` | **Source de la carte** (groupes, plats, formules) |
 | `src/lib/menu.js` | Lecture et validation de la carte au build (`chargerCarte`, `validerCarte`) |
 | `src/styles/style.css` | Styles globaux |
@@ -53,4 +53,4 @@ La configuration est définie dans `netlify.toml` :
 - dossier publié : `dist`
 - version de Node : `24`
 
-Un push sur la branche `main` déclenche le déploiement du site.
+Une fois la branche de migration fusionnée dans `main`, un push sur `main` déclenche le déploiement du site.

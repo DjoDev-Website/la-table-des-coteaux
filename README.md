@@ -39,12 +39,12 @@ npm run preview    # prévisualiser le build localement
 
 ## Créer le site d'un nouveau client
 
-Suivre la checklist dans l'ordre, sur une branche dédiée créée depuis `modele` (ne pas travailler directement sur `main`) :
+Créer **un dépôt GitHub par client** à partir de ce modèle avec le bouton **« Use this template »** (ne jamais créer une branche par client dans ce dépôt). Cloner le nouveau dépôt, puis suivre la checklist dans l'ordre :
 
-- [ ] **Repartir du modèle** : créer la branche du client, puis installer les dépendances avec `npm install`.
+- [ ] **Initialiser le dépôt du client** : créer le dépôt depuis le modèle avec « Use this template », le cloner, puis installer les dépendances avec `npm install`.
 - [ ] **Renseigner l'identité et les contacts** dans `src/data/site.json` : `identite`, `contact` (téléphone au format `0X XX XX XX XX`), `seo`, `textes`.
 - [ ] **Passer en mode réel** : mettre `"demonstration": false` dans `src/data/site.json`. Toutes les mentions de démonstration (en-tête, contact, pied de page, SEO, mention de la carte et fenêtre des mentions légales) disparaissent du site rendu.
-- [ ] **Remplacer l'adresse e-mail fictive** de `contact.email` : aucun domaine `.example` ne doit rester.
+- [ ] **Remplacer les coordonnées fictives** : supprimer le domaine `.example` de `contact.email` et le numéro de démonstration `03 53 01 00 00` de `contact.telephone`.
 - [ ] **Remplir les mentions légales réelles** dans `src/data/site.json` → `mentionsLegales` :
   - `editeur` : raison sociale, adresse et contact de l'éditeur du site ;
   - `responsablePublication` : nom et qualité du responsable de la publication ;
@@ -54,9 +54,9 @@ Suivre la checklist dans l'ordre, sur une branche dédiée créée depuis `model
 - [ ] **Mettre à jour la carte** dans `src/data/menu.json` (ou via Pages CMS).
 - [ ] **Adapter le thème** dans `src/data/theme.json` : couleurs, rôles du logo et du favicon, `theme-color`. Le CSS, le logo et le favicon suivent automatiquement ces valeurs.
 - [ ] **Vérifier l'illustration du hero** dans `src/components/HeroIllustration.astro` (variante `vignes` par défaut) et l'adapter si le client n'est pas un domaine viticole.
-- [ ] **Lancer `npm run build`** : le build doit réussir. En mode réel, il échoue avec un message explicite si `editeur`, `responsablePublication` ou `hebergeur` manque, ou s'il reste une valeur fictive en `.example`.
+- [ ] **Lancer `npm run build`** : le build doit réussir. En mode réel, il échoue avec un message explicite si `editeur`, `responsablePublication` ou `hebergeur` manque, s'il reste une valeur fictive en `.example`, ou si `contact.telephone` vaut encore `03 53 01 00 00`.
 - [ ] **Contrôler le rendu** avec `npm run preview` aux largeurs mobile, tablette et ordinateur, puis vérifier que `dist/index.html` ne contient plus « démonstration », « fictif » ni `.example`.
-- [ ] **Configurer le déploiement et le CMS** : Netlify (`netlify.toml`), Pages CMS (`.pages.yml` n'expose que `menu.json` et `infos.json` ; `site.json` et `theme.json` restent réservés au développeur), puis pousser sur `main`.
+- [ ] **Configurer son propre site Netlify et sa propre invitation Pages CMS** : créer un site Netlify dédié au dépôt du client (`netlify.toml`), puis inviter le client sur Pages CMS pour ce dépôt (`.pages.yml` n'expose que `menu.json` et `infos.json` ; `site.json` et `theme.json` restent réservés au développeur). Pousser sur `main` du dépôt client.
 
 ## Mode démonstration et mentions légales
 
@@ -67,7 +67,7 @@ Le booléen `demonstration`, en tête de `src/data/site.json`, pilote tout le co
 
 Les variantes propres à la démonstration sont isolées dans `seo.demonstration`, `textes.carte.demonstration` et `textes.mentionsLegales` ; elles ne sont lues que lorsque `demonstration` vaut `true` et peuvent être ignorées en mode réel.
 
-En mode réel, `validerSite` (dans `src/lib/site.js`) refuse le build si l'un des trois champs obligatoires est vide ou s'il contient encore `.example`, y compris dans `contact.email`. Aucune valeur légale par défaut n'est inventée.
+En mode réel, `validerSite` (dans `src/lib/site.js`) refuse le build si l'un des trois champs obligatoires est vide, s'il contient encore `.example` (y compris dans `contact.email`), ou si `contact.telephone` vaut encore `03 53 01 00 00`. Aucune valeur légale par défaut n'est inventée.
 
 ## Modifier la carte
 
@@ -85,11 +85,12 @@ Aucune carte vide ou partielle n'est publiée : soit le build réussit avec une 
 
 La carte peut aussi être modifiée sans toucher au JSON, via [Pages CMS](https://pagescms.org), un CMS Git-based : chaque sauvegarde crée un commit sur GitHub, puis Netlify redéploie le site. La configuration se trouve dans `.pages.yml` (racine du dépôt) et décrit les formulaires des fichiers `src/data/menu.json` et `src/data/infos.json`.
 
-Mise en place (une seule fois) :
+Mise en place (une seule fois par dépôt client) :
 
 1. Se connecter sur [app.pagescms.org](https://app.pagescms.org) avec GitHub.
-2. Installer l'application GitHub de Pages CMS sur le compte propriétaire du dépôt et lui donner accès au dépôt.
-3. Ouvrir le dépôt dans Pages CMS : les entrées « Carte du restaurant » et « Horaires & adresse » donnent accès aux contenus.
+2. Installer l'application GitHub de Pages CMS sur le dépôt du client et lui donner accès à ce dépôt.
+3. Inviter le client sur Pages CMS pour ce dépôt : chaque client reçoit sa propre invitation.
+4. Ouvrir le dépôt dans Pages CMS : les entrées « Carte du restaurant » et « Horaires & adresse » donnent accès aux contenus.
 
 Dans le formulaire de la carte :
 
@@ -124,4 +125,4 @@ La configuration est définie dans `netlify.toml` :
 - dossier publié : `dist`
 - version de Node : `24`
 
-Un push sur `main` déclenche le déploiement du site.
+Un push sur `main` du dépôt client déclenche le déploiement de son propre site Netlify.

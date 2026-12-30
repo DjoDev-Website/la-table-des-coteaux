@@ -20,6 +20,9 @@ const TELEPHONE_FRANCAIS = /^0[1-9](?: [0-9]{2}){4}$/;
 /** Domaine réservé aux exemples : interdit sur un site réel. */
 const DOMAINE_FICTIF = /\.example\b/i;
 
+/** Numéro de téléphone fictif livré avec la démonstration. */
+const TELEPHONE_FICTIF = '03 53 01 00 00';
+
 /** Champs d'identité légale obligatoires en mode réel. */
 const CHAMPS_LEGAUX_OBLIGATOIRES = ['editeur', 'responsablePublication', 'hebergeur'];
 
@@ -156,6 +159,13 @@ export function validerSite(site, nomAffiche = NOM_AFFICHE) {
           `"mentionsLegales.${champ}" est obligatoire en mode réel (demonstration: false)`
         );
       }
+    }
+
+    if (site.contact.telephone === TELEPHONE_FICTIF) {
+      echouer(
+        nomAffiche,
+        `"contact.telephone" contient encore le numéro de démonstration (${TELEPHONE_FICTIF})`
+      );
     }
 
     const champsSansExemple = [

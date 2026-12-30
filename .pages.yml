@@ -86,3 +86,97 @@ content:
             required: true
             options:
               min: 0
+
+  - name: infos
+    label: Horaires & adresse
+    type: file
+    path: src/data/infos.json
+    # Fichier existant uniquement : pas de création ni de suppression.
+    operations: false
+    fields:
+      - name: adresse
+        label: Adresse
+        type: object
+        required: true
+        collapsible:
+          summary: "{fields.rue}"
+        fields:
+          - name: rue
+            label: Rue
+            type: string
+            required: true
+          - name: ville
+            label: Code postal et ville
+            type: string
+            required: true
+          - name: region
+            label: Région et accès
+            type: string
+            required: true
+          - name: coordonnees
+            label: Coordonnées GPS
+            type: string
+            required: true
+          - name: acces
+            label: Informations d’accès
+            type: string
+            required: true
+            list:
+              min: 1
+      - name: horaires
+        label: Horaires
+        type: object
+        required: true
+        fields:
+          - name: accueil
+            label: Mentions d’accueil (haut de page)
+            type: object
+            required: true
+            fields:
+              - name: service
+                label: Service
+                description: "À garder cohérent avec les lignes d’horaires ci-dessous et la mention de contact."
+                type: string
+                required: true
+              - name: jours
+                label: Jours d’ouverture
+                description: "À garder cohérent avec les lignes d’horaires ci-dessous."
+                type: string
+                required: true
+          - name: lignes
+            label: Lignes d’horaires
+            description: "À garder cohérentes avec les mentions d’accueil et de téléphone : jours, services et fermetures doivent concorder."
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                summary: "{fields.jours}"
+            fields:
+              - name: jours
+                label: Jours
+                type: string
+                required: true
+              - name: services
+                label: Services
+                description: "Horaires de service (laisser vide si le restaurant est fermé ce jour-là)."
+                type: string
+                list: true
+              - name: note
+                label: Note
+                description: "Mention facultative affichée sous les horaires (ex. : Déjeuner uniquement)."
+                type: string
+              - name: ferme
+                label: Fermé
+                description: "Cocher si le restaurant est fermé ces jours-là."
+                type: boolean
+                required: true
+          - name: derniereCommande
+            label: Dernière commande
+            type: text
+            required: true
+          - name: telephone
+            label: Horaires du téléphone
+            description: "À garder cohérent avec les lignes d’horaires et les jours d’ouverture."
+            type: text
+            required: true

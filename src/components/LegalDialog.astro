@@ -1,3 +1,7 @@
+---
+import { chargerInfos } from '../lib/infos.js';
+const { adresse } = chargerInfos();
+---
 <!-- LegalDialog.astro -->
 <dialog class="legal" id="mentions-legales" aria-labelledby="legal-titre">
       <header class="legal__header">
@@ -16,7 +20,7 @@
         </p>
 
         <h3>Éditeur du site</h3>
-        <p>La Table des Coteaux — entité fictive. Adresse de démonstration&nbsp;: 12 rue des Vignerons, 51160 Hautvillers, France. Contact&nbsp;: <a href="mailto:bonjour@latabledescoteaux.example">bonjour@latabledescoteaux.example</a>.</p>
+        <p>La Table des Coteaux — entité fictive. Adresse de démonstration&nbsp;: {adresse.rue}, {adresse.ville}. Contact&nbsp;: <a href="mailto:bonjour@latabledescoteaux.example">bonjour@latabledescoteaux.example</a>.</p>
 
         <h3>Hébergement</h3>
         <p>Ce site de démonstration est publié à titre d’exemple. Les informations d’hébergement réelles devront être ajoutées lors de la mise en ligne définitive.</p>

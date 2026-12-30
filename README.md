@@ -25,6 +25,8 @@ npm run preview    # prévisualiser le build localement
 | `src/components/` | Une section = un composant (`Hero`, `Story`, `Hours`, `Contact`, `SiteHeader`, `SiteFooter`, etc.) + `Dish.astro` pour un plat et `MenuSection.astro` pour la carte |
 | `src/data/menu.json` | **Source de la carte** (groupes, plats, formules) |
 | `src/lib/menu.js` | Lecture et validation de la carte au build (`chargerCarte`, `validerCarte`) |
+| `src/data/infos.json` | **Source des horaires et de l'adresse** (accueil, contact, mentions légales) |
+| `src/lib/infos.js` | Lecture et validation des horaires et de l'adresse au build (`chargerInfos`, `validerInfos`) |
 | `src/styles/style.css` | Styles globaux |
 | `src/scripts/site.js` | Comportements côté navigateur (navigation, défilement, révélations) |
 | `public/fonts/` | Polices auto-hébergées (`.woff2`) et licences |
@@ -49,13 +51,20 @@ Mise en place (une seule fois) :
 
 1. Se connecter sur [app.pagescms.org](https://app.pagescms.org) avec GitHub.
 2. Installer l'application GitHub de Pages CMS sur le compte propriétaire du dépôt et lui donner accès au dépôt.
-3. Ouvrir le dépôt dans Pages CMS : l'entrée « Carte du restaurant » donne accès aux groupes, plats et formules.
+3. Ouvrir le dépôt dans Pages CMS : les entrées « Carte du restaurant » et « Horaires & adresse » donnent accès aux contenus.
 
-Dans le formulaire :
+Dans le formulaire de la carte :
 
 - les champs `nom`, `description`, `prix` (et `titre`, `note` pour un groupe) sont obligatoires ;
 - le prix est un nombre positif ou nul (en euros) ;
 - l'`id` de chaque groupe est en lecture seule et les 3 groupes sont verrouillés : le client ne peut ni modifier un identifiant, ni ajouter ou supprimer un groupe ; il peut ajouter, modifier, supprimer et réordonner les plats et modifier les formules.
+
+Dans le formulaire « Horaires & adresse » (fichier `src/data/infos.json`, utilisé par l'accueil, la section horaires, le contact et les mentions légales) :
+
+- tous les champs sont obligatoires, sauf la note d'une ligne d'horaires et les services d'un jour fermé ;
+- les mentions d'accueil (`service`, `jours`), les lignes d'horaires et le texte du téléphone doivent rester cohérents entre eux (un rappel figure sous ces champs dans le formulaire) ;
+- une ligne fermée se compose de `jours`, de `ferme` coché et, si besoin, d'une `note` ; une ligne ouverte a `ferme` décoché et au moins un service ;
+- le build échoue si une information obligatoire manque, si une liste est vide ou si une ligne ouverte n'a aucun service.
 
 ### Ajouter un 4e groupe
 

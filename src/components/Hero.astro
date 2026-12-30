@@ -1,3 +1,7 @@
+---
+import { chargerInfos } from '../lib/infos.js';
+const { horaires } = chargerInfos();
+---
 <!-- Hero.astro -->
 <section class="hero" id="accueil" aria-labelledby="hero-title">
   <!-- Hero sans data-reveal : le titre, le texte et les boutons sont visibles
@@ -32,9 +36,9 @@
 
       <p class="hero__meta">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
-        Déjeuner &amp; dîner
+        {horaires.accueil.service}
         <span class="hero__meta-sep" aria-hidden="true"></span>
-        Du mercredi au dimanche
+        {horaires.accueil.jours}
       </p>
     </div>
 

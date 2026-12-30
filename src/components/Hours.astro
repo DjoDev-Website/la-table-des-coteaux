@@ -1,3 +1,7 @@
+---
+import { chargerInfos } from '../lib/infos.js';
+const { adresse, horaires } = chargerInfos();
+---
 <!-- Hours.astro -->
 <section class="section hours" id="horaires" aria-labelledby="horaires-titre">
   <div class="container">
@@ -30,24 +34,27 @@
             <tr><th scope="col">Jour</th><th scope="col">Horaires</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">Mercredi au samedi</th>
-              <td><span>12&nbsp;h – 14&nbsp;h</span><span>19&nbsp;h – 21&nbsp;h&nbsp;30</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Dimanche</th>
-              <td><span>12&nbsp;h – 14&nbsp;h&nbsp;30</span><span class="hours-table__muted">Déjeuner uniquement</span></td>
-            </tr>
-            <tr class="is-closed">
-              <th scope="row">Lundi &amp; mardi</th>
-              <td><span>Fermé</span></td>
-            </tr>
+            {horaires.lignes.map((ligne) => (
+              <tr class={ligne.ferme ? 'is-closed' : undefined}>
+                <th scope="row">{ligne.jours}</th>
+                <td>
+                  {ligne.ferme ? (
+                    <span>Fermé</span>
+                  ) : (
+                    <>
+                      {ligne.services?.map((service) => <span>{service}</span>)}
+                      {ligne.note && <span class="hours-table__muted">{ligne.note}</span>}
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
 
         <p class="info-card__note">
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
-          Dernière commande 30 minutes avant la fermeture.
+          {horaires.derniereCommande}
         </p>
       </article>
 
@@ -64,18 +71,16 @@
         </div>
 
         <address class="address">
-          <p class="address__street">12 rue des Vignerons</p>
-          <p>51160 Hautvillers, France</p>
-          <p class="address__region">Montagne de Reims — à 15&nbsp;min d’Épernay, 25&nbsp;min de Reims.</p>
+          <p class="address__street">{adresse.rue}</p>
+          <p>{adresse.ville}</p>
+          <p class="address__region">{adresse.region}</p>
         </address>
 
         <ul class="address__list">
-          <li>Stationnement gratuit le long de la rue des Vignerons</li>
-          <li>Terrasse ombragée face aux vignes</li>
-          <li>Salle accessible aux personnes à mobilité réduite</li>
+          {adresse.acces.map((item) => <li>{item}</li>)}
         </ul>
 
-        <p class="address__coords" aria-hidden="true">49°05′ N — 3°56′ E</p>
+        <p class="address__coords" aria-hidden="true">{adresse.coordonnees}</p>
       </article>
     </div>
   </div>

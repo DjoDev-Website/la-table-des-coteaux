@@ -1,0 +1,43 @@
+{
+  "adresse": {
+    "rue": "12 rue des Vignerons",
+    "ville": "51160 Hautvillers, France",
+    "region": "Montagne de Reims — à 15 min d’Épernay, 25 min de Reims.",
+    "coordonnees": "49°05′ N — 3°56′ E",
+    "acces": [
+      "Stationnement gratuit le long de la rue des Vignerons",
+      "Terrasse ombragée face aux vignes",
+      "Salle accessible aux personnes à mobilité réduite"
+    ]
+  },
+  "horaires": {
+    "accueil": {
+      "service": "Déjeuner & dîner",
+      "jours": "Du mercredi au dimanche"
+    },
+    "lignes": [
+      {
+        "jours": "Mercredi au samedi",
+        "services": [
+          "12 h – 14 h",
+          "19 h – 21 h 30"
+        ],
+        "ferme": false
+      },
+      {
+        "jours": "Dimanche",
+        "services": [
+          "12 h – 14 h 30"
+        ],
+        "note": "Déjeuner uniquement",
+        "ferme": false
+      },
+      {
+        "jours": "Lundi & mardi",
+        "ferme": true
+      }
+    ],
+    "derniereCommande": "Dernière commande 30 minutes avant la fermeture.",
+    "telephone": "Du mercredi au samedi, de 10 h à 18 h."
+  }
+}

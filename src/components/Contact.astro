@@ -1,3 +1,7 @@
+---
+import { chargerInfos } from '../lib/infos.js';
+const { horaires } = chargerInfos();
+---
 <!-- Contact.astro -->
 <section class="section contact" id="contact" aria-labelledby="contact-titre">
   <div class="container">
@@ -18,7 +22,7 @@
           </span>
         </span>
         <span class="contact-card__value">03 53 01 00 00</span>
-        <span class="contact-card__text">Du mercredi au samedi, de 10&nbsp;h à 18&nbsp;h. Pour les groupes de 8 personnes et plus, appelez-nous directement.</span>
+        <span class="contact-card__text">{horaires.telephone} Pour les groupes de 8 personnes et plus, appelez-nous directement.</span>
         <span class="contact-card__cta">
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>
           Appeler le restaurant

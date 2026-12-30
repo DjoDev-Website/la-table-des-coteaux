@@ -1,13 +1,17 @@
-  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  ---
+import { chargerTheme, resoudreCouleurs } from '../lib/theme.js';
+const logo = resoudreCouleurs(chargerTheme(), 'logo');
+---
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="logo-mark" viewBox="0 0 48 48">
       <clipPath id="logo-clip"><circle cx="24" cy="24" r="22"/></clipPath>
-      <circle cx="24" cy="24" r="23" fill="#14261d"/>
+      <circle cx="24" cy="24" r="23" fill={logo.fond}/>
       <g clip-path="url(#logo-clip)">
-        <circle cx="30" cy="17" r="5.5" fill="#e6cd97"/>
-        <path d="M0 35c7-7 14-7 21-2s14 3 27-5v22H0z" fill="#2a4a39"/>
-        <path d="M0 40c8-4 16-3 23 0s14 1 25-3v14H0z" fill="#c6a15b"/>
+        <circle cx="30" cy="17" r="5.5" fill={logo.soleil}/>
+        <path d="M0 35c7-7 14-7 21-2s14 3 27-5v22H0z" fill={logo.colline}/>
+        <path d="M0 40c8-4 16-3 23 0s14 1 25-3v14H0z" fill={logo.terre}/>
       </g>
-      <circle cx="24" cy="24" r="22.25" fill="none" stroke="#c6a15b" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="22.25" fill="none" stroke={logo.terre} stroke-width="1.5"/>
     </symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24">
       <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>

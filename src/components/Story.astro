@@ -1,46 +1,41 @@
+---
+import { chargerSite } from '../lib/site.js';
+const { histoire } = chargerSite().textes;
+---
 <!-- Story.astro -->
 <section class="section story" id="histoire" aria-labelledby="histoire-titre">
   <div class="container story__grid">
     <div class="story__intro">
-      <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span> Notre histoire</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span> {histoire.eyebrow}</p>
       <h2 class="section-title" id="histoire-titre" data-reveal style="--reveal-delay: 80ms">
-        Une maison nichée <em>entre les vignes</em>.
+        {histoire.titre.debut} <em>{histoire.titre.accent}</em>{histoire.titre.fin}
       </h2>
 
       <figure class="story__quote" data-reveal style="--reveal-delay: 160ms">
         <svg class="story__quote-mark icon" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
-        <blockquote>«&nbsp;Une table simple et généreuse, où chaque assiette raconte un peu de la Champagne.&nbsp;»</blockquote>
+        <blockquote>{histoire.citation}</blockquote>
         <figcaption>
-          Élise &amp; Thomas Vasseur
-          <span>Hôtes &amp; fondateurs</span>
+          {histoire.auteurs}
+          <span>{histoire.roleAuteurs}</span>
         </figcaption>
       </figure>
     </div>
 
     <div class="story__body" data-reveal style="--reveal-delay: 140ms">
       <p class="story__lead">
-        Tout commence en 1987, dans une ancienne maison de vignerons posée à flanc de coteau. Élise et Thomas Vasseur y ont imaginé une table sans chichis&nbsp;: des produits proches, des cuissons justes et une carte qui suit le rythme des saisons.
+        {histoire.paragraphes[0]}
       </p>
-      <p>
-        En cuisine, les légumes viennent des maraîchers voisins, le poisson de la Marne et les volailles de fermes à quelques kilomètres. En salle, les bouteilles racontent la Champagne autrement&nbsp;: vignerons indépendants, cuvées confidentielles et accords conseillés au fil du repas.
-      </p>
-      <p>
-        Ici, on prend son temps. On regarde les coteaux changer de couleur, on prolonge le déjeuner, on trinque sans façon.
-      </p>
+      {histoire.paragraphes.slice(1).map((paragraphe) => (
+        <p>{paragraphe}</p>
+      ))}
 
       <dl class="story__facts" aria-label="La maison en trois chiffres">
-        <div>
-          <dt>Année d’ouverture</dt>
-          <dd>1987</dd>
-        </div>
-        <div>
-          <dt>Couverts en salle</dt>
-          <dd>32</dd>
-        </div>
-        <div>
-          <dt>Rayon de proximité</dt>
-          <dd>30 <small>km</small></dd>
-        </div>
+        {histoire.chiffres.map((chiffre) => (
+          <div>
+            <dt>{chiffre.libelle}</dt>
+            <dd>{chiffre.valeur}{chiffre.unite && <> <small>{chiffre.unite}</small></>}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </div>

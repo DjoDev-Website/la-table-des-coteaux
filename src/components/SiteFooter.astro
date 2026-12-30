@@ -1,15 +1,20 @@
+---
+import { chargerSite } from '../lib/site.js';
+const site = chargerSite();
+const { identite } = site;
+---
 <!-- SiteFooter.astro -->
 <footer class="site-footer">
   <div class="container site-footer__top">
     <div class="site-footer__brand">
-      <a class="brand brand--light" href="#accueil" aria-label="La Table des Coteaux — Retour en haut de page">
+      <a class="brand brand--light" href="#accueil" aria-label={`${identite.nom} — Retour en haut de page`}>
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg>
         <span class="brand__text">
-          <span class="brand__name">La Table des Coteaux</span>
-          <span class="brand__sub">Hautvillers · Champagne</span>
+          <span class="brand__name">{identite.nom}</span>
+          <span class="brand__sub">{identite.sousTitre}</span>
         </span>
       </a>
-      <p>Cuisine de saison &amp; vins de Champagne, au cœur de la Montagne de Reims.</p>
+      <p>{identite.slogan}</p>
     </div>
 
     <nav class="site-footer__nav" aria-label="Navigation de pied de page">
@@ -25,7 +30,7 @@
 
   <div class="container site-footer__bottom">
     <p>
-      © <span id="annee">2026</span> La Table des Coteaux — <strong>Site de démonstration</strong>. Toutes les informations (adresse, horaires, carte, prix, coordonnées) sont fictives.
+      © <span id="annee">2026</span> {identite.nom} — <strong>Site de démonstration</strong>. Toutes les informations (adresse, horaires, carte, prix, coordonnées) sont fictives.
     </p>
     <div class="site-footer__actions">
       <button class="legal-link" type="button" data-open-legal>Mentions légales</button>

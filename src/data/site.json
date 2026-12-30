@@ -1,0 +1,125 @@
+{
+  "identite": {
+    "nom": "La Table des Coteaux",
+    "sousTitre": "Hautvillers · Champagne",
+    "slogan": "Cuisine de saison & vins de Champagne, au cœur de la Montagne de Reims.",
+    "titre": {
+      "ligne1": "La Table",
+      "ligne2": "des",
+      "accent": "Coteaux"
+    }
+  },
+  "contact": {
+    "telephone": "03 53 01 00 00",
+    "telephoneLien": "tel:+33353010000",
+    "email": "bonjour@latabledescoteaux.example",
+    "noteGroupes": "Pour les groupes de 8 personnes et plus, appelez-nous directement.",
+    "delaiReponse": "Réponse sous 24 h ouvrées. Précisez la date, le nombre de convives et l’heure souhaitée pour une réponse plus rapide."
+  },
+  "seo": {
+    "title": "La Table des Coteaux — Restaurant de saison en Champagne",
+    "description": "La Table des Coteaux, restaurant fictif à Hautvillers en Champagne : cuisine de saison, carte et prix, horaires, adresse et contact. Site de démonstration.",
+    "ogTitle": "La Table des Coteaux — Restaurant fictif en Champagne",
+    "ogDescription": "Une table de saison au cœur des vignes champenoises. Site de démonstration."
+  },
+  "textes": {
+    "entete": {
+      "asideTitre": "Une envie de nous rejoindre ?"
+    },
+    "hero": {
+      "eyebrow": "Restaurant de saison",
+      "lieu": "Hautvillers, Champagne",
+      "accroche": "Une cuisine sincère et solaire, imaginée au rythme des saisons, à deux pas des vignes de la Montagne de Reims.",
+      "boutonCarte": "Voir la carte",
+      "boutonHoraires": "Horaires & accès",
+      "illustration": {
+        "ariaLabel": "Illustration : un soleil doré se couche sur des coteaux de vignes en terrasses, dans une arche vert bouteille.",
+        "sceauLabel": "Depuis",
+        "sceauAnnee": "1987",
+        "sceauLieu": "Hautvillers",
+        "noteKicker": "Carte de saison",
+        "noteTitre": "Automne — Hiver",
+        "legende": "Au cœur de la Montagne de Reims, entre Reims et Épernay."
+      },
+      "defilement": "Découvrir"
+    },
+    "bandeau": {
+      "items": [
+        "Cuisine de saison",
+        "Producteurs champenois",
+        "Vins & champagnes de vignerons"
+      ]
+    },
+    "histoire": {
+      "eyebrow": "Notre histoire",
+      "titre": {
+        "debut": "Une maison nichée",
+        "accent": "entre les vignes",
+        "fin": "."
+      },
+      "citation": "« Une table simple et généreuse, où chaque assiette raconte un peu de la Champagne. »",
+      "auteurs": "Élise & Thomas Vasseur",
+      "roleAuteurs": "Hôtes & fondateurs",
+      "paragraphes": [
+        "Tout commence en 1987, dans une ancienne maison de vignerons posée à flanc de coteau. Élise et Thomas Vasseur y ont imaginé une table sans chichis : des produits proches, des cuissons justes et une carte qui suit le rythme des saisons.",
+        "En cuisine, les légumes viennent des maraîchers voisins, le poisson de la Marne et les volailles de fermes à quelques kilomètres. En salle, les bouteilles racontent la Champagne autrement : vignerons indépendants, cuvées confidentielles et accords conseillés au fil du repas.",
+        "Ici, on prend son temps. On regarde les coteaux changer de couleur, on prolonge le déjeuner, on trinque sans façon."
+      ],
+      "chiffres": [
+        {
+          "libelle": "Année d’ouverture",
+          "valeur": "1987"
+        },
+        {
+          "libelle": "Couverts en salle",
+          "valeur": "32"
+        },
+        {
+          "libelle": "Rayon de proximité",
+          "valeur": "30",
+          "unite": "km"
+        }
+      ]
+    },
+    "carte": {
+      "eyebrow": "La carte",
+      "titre": {
+        "debut": "La carte",
+        "accent": "de saison",
+        "fin": ""
+      },
+      "intro": "Une carte courte, qui change au fil des récoltes. Prix nets, service compris.",
+      "mention": "Carte fictive, renouvelée à chaque saison."
+    },
+    "horaires": {
+      "eyebrow": "Horaires & adresse",
+      "titre": {
+        "debut": "Pousser la porte,",
+        "accent": "prendre le temps",
+        "fin": "."
+      },
+      "intro": "Au cœur du village, la salle regarde les coteaux et la terrasse s’ouvre dès que le soleil s’attarde. Voici comment nous trouver."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "titre": {
+        "debut": "Parlons-en,",
+        "accent": "tout simplement",
+        "fin": "."
+      },
+      "intro": "Pour réserver, poser une question ou organiser un repas de famille, un coup de fil ou un mot suffit. Pas de formulaire, pas d’attente inutile."
+    },
+    "mentionsLegales": {
+      "avertissementTitre": "Site de démonstration.",
+      "avertissement": "{nom} est un restaurant entièrement fictif. Son adresse, ses horaires, sa carte, ses prix, son numéro de téléphone et son adresse e-mail ont été inventés pour les besoins de cette maquette.",
+      "editeurAvant": "{nom} — entité fictive. Adresse de démonstration : {adresse}. Contact : ",
+      "editeurApres": ".",
+      "hebergeur": "Ce site de démonstration est publié à titre d’exemple. Les informations d’hébergement réelles devront être ajoutées lors de la mise en ligne définitive.",
+      "proprieteIntellectuelle": "Les textes, la charte graphique, les illustrations en CSS et les icônes de ce site ont été créés spécifiquement pour cette démonstration. Toute reproduction sans autorisation est interdite.",
+      "donneesPersonnelles": "Ce site ne comporte ni formulaire, ni cookie, ni outil de mesure d’audience. Les liens de contact ouvrent simplement votre application de téléphone ou de messagerie : aucune donnée n’est enregistrée par le site.",
+      "creditsAvant": "Direction artistique et développement : maquette de démonstration « {nom} ». Typographies : Fraunces et Manrope (Google Fonts, licence SIL Open Font License), auto-hébergées dans le dossier",
+      "creditsDossier": "fonts/",
+      "creditsApres": "du site."
+    }
+  }
+}

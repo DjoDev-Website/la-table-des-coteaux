@@ -1,8 +1,10 @@
+---
+import { chargerSite } from '../lib/site.js';
+const { bandeau } = chargerSite().textes;
+---
 <!-- Ribbon.astro -->
 <section class="ribbon" aria-label="Nos engagements">
   <ul class="container ribbon__list">
-    <li>Cuisine de saison</li>
-    <li>Producteurs champenois</li>
-    <li>Vins &amp; champagnes de vignerons</li>
+    {bandeau.items.map((item) => <li>{item}</li>)}
   </ul>
 </section>

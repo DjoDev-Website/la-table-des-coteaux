@@ -1,17 +1,21 @@
 ---
 import { chargerInfos } from '../lib/infos.js';
+import { chargerSite } from '../lib/site.js';
 const { adresse, horaires } = chargerInfos();
+const site = chargerSite();
+const { nom } = site.identite;
+const { horaires: textesHoraires } = site.textes;
 ---
 <!-- Hours.astro -->
 <section class="section hours" id="horaires" aria-labelledby="horaires-titre">
   <div class="container">
     <header class="section-head section-head--split" data-reveal>
       <div>
-        <p class="eyebrow"><span class="eyebrow__num">03</span> Horaires &amp; adresse</p>
-        <h2 class="section-title" id="horaires-titre">Pousser la porte, <em>prendre le temps</em>.</h2>
+        <p class="eyebrow"><span class="eyebrow__num">03</span> {textesHoraires.eyebrow}</p>
+        <h2 class="section-title" id="horaires-titre">{textesHoraires.titre.debut} <em>{textesHoraires.titre.accent}</em>{textesHoraires.titre.fin}</h2>
       </div>
       <p class="section-head__text">
-        Au cœur du village, la salle regarde les coteaux et la terrasse s’ouvre dès que le soleil s’attarde. Voici comment nous trouver.
+        {textesHoraires.intro}
       </p>
     </header>
 
@@ -29,7 +33,7 @@ const { adresse, horaires } = chargerInfos();
         </div>
 
         <table class="hours-table">
-          <caption class="sr-only">Horaires d’ouverture de La Table des Coteaux</caption>
+          <caption class="sr-only">Horaires d’ouverture de {nom}</caption>
           <thead class="sr-only">
             <tr><th scope="col">Jour</th><th scope="col">Horaires</th></tr>
           </thead>
@@ -66,7 +70,7 @@ const { adresse, horaires } = chargerInfos();
           </span>
           <div>
             <p class="info-card__kicker">Où nous trouver</p>
-            <h3 id="adresse-card-titre">La Table des Coteaux</h3>
+            <h3 id="adresse-card-titre">{nom}</h3>
           </div>
         </div>
 

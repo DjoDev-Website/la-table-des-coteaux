@@ -1,11 +1,16 @@
+---
+import { chargerSite } from '../lib/site.js';
+const site = chargerSite();
+const { identite, contact } = site;
+---
 <!-- SiteHeader.astro -->
 <header class="site-header" id="entete">
   <div class="container site-header__inner">
-    <a class="brand" href="#accueil" aria-label="La Table des Coteaux — Retour à l’accueil">
+    <a class="brand" href="#accueil" aria-label={`${identite.nom} — Retour à l’accueil`}>
       <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logo-mark"></use></svg>
       <span class="brand__text">
-        <span class="brand__name">La Table des Coteaux</span>
-        <span class="brand__sub">Hautvillers · Champagne</span>
+        <span class="brand__name">{identite.nom}</span>
+        <span class="brand__sub">{identite.sousTitre}</span>
       </span>
     </a>
 
@@ -17,14 +22,14 @@
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
       <div class="nav__aside">
-        <p class="nav__aside-title">Une envie de nous rejoindre&nbsp;?</p>
-        <a class="nav__phone" href="tel:+33353010000">03 53 01 00 00</a>
+        <p class="nav__aside-title">{site.textes.entete.asideTitre}</p>
+        <a class="nav__phone" href={contact.telephoneLien}>{contact.telephone}</a>
         <p class="nav__aside-note">Coordonnées fictives — site de démonstration</p>
       </div>
     </nav>
 
     <!-- Appel direct : visible sur mobile (à côté du burger) et sur ordinateur (à droite des liens) -->
-    <a class="btn btn--primary header-cta" href="tel:+33353010000" aria-label="Réserver une table — appeler le 03 53 01 00 00">
+    <a class="btn btn--primary header-cta" href={contact.telephoneLien} aria-label={`Réserver une table — appeler le ${contact.telephone}`}>
       <svg class="icon btn__icon header-cta__icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>
       <span>Réserver</span>
     </a>

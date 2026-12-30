@@ -9,13 +9,16 @@ import Hours from '../components/Hours.astro';
 import Contact from '../components/Contact.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LegalDialog from '../components/LegalDialog.astro';
+import { chargerSite } from '../lib/site.js';
+
+const { seo } = chargerSite();
 ---
 
 <BaseLayout
-  title="La Table des Coteaux — Restaurant de saison en Champagne"
-  description="La Table des Coteaux, restaurant fictif à Hautvillers en Champagne : cuisine de saison, carte et prix, horaires, adresse et contact. Site de démonstration."
-  ogTitle="La Table des Coteaux — Restaurant fictif en Champagne"
-  ogDescription="Une table de saison au cœur des vignes champenoises. Site de démonstration."
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
 >
   <SiteHeader />
   <main id="contenu">

@@ -1,15 +1,17 @@
 ---
 import { chargerCarte, formatPrix } from '../lib/menu.js';
+import { chargerSite } from '../lib/site.js';
 import Dish from './Dish.astro';
 const { groupes, formules } = chargerCarte();
+const { carte } = chargerSite().textes;
 ---
 
 <section class="section section--dark menu" id="carte" aria-labelledby="carte-titre">
   <div class="container">
     <header class="section-head section-head--center" data-reveal>
-      <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> La carte</p>
-      <h2 class="section-title section-title--light" id="carte-titre">La carte <em>de saison</em></h2>
-      <p class="section-head__text">Une carte courte, qui change au fil des récoltes. Prix nets, service compris.</p>
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> {carte.eyebrow}</p>
+      <h2 class="section-title section-title--light" id="carte-titre">{carte.titre.debut} <em>{carte.titre.accent}</em>{carte.titre.fin}</h2>
+      <p class="section-head__text">{carte.intro}</p>
     </header>
 
     <div class="menu-card" data-reveal style="--reveal-delay: 120ms">
@@ -47,6 +49,6 @@ const { groupes, formules } = chargerCarte();
       </div>
     </div>
 
-    <p class="menu__disclaimer">Carte fictive, renouvelée à chaque saison.</p>
+    <p class="menu__disclaimer">{carte.mention}</p>
   </div>
 </section>

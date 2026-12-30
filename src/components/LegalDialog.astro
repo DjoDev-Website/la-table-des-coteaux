@@ -1,6 +1,21 @@
 ---
 import { chargerInfos } from '../lib/infos.js';
+import { chargerSite } from '../lib/site.js';
 const { adresse } = chargerInfos();
+const site = chargerSite();
+const { identite, contact } = site;
+const mentions = site.textes.mentionsLegales;
+
+/** Remplace les jetons `{cle}` d'un texte par les valeurs fournies. */
+const remplacer = (texte, valeurs) =>
+  texte.replace(/\{(\w+)\}/g, (jeton, cle) => valeurs[cle] ?? jeton);
+
+const avertissement = remplacer(mentions.avertissement, { nom: identite.nom });
+const editeurAvant = remplacer(mentions.editeurAvant, {
+  nom: identite.nom,
+  adresse: `${adresse.rue}, ${adresse.ville}`,
+});
+const creditsAvant = remplacer(mentions.creditsAvant, { nom: identite.nom });
 ---
 <!-- LegalDialog.astro -->
 <dialog class="legal" id="mentions-legales" aria-labelledby="legal-titre">
@@ -16,23 +31,23 @@ const { adresse } = chargerInfos();
 
       <div class="legal__body">
         <p class="legal__callout">
-          <strong>Site de démonstration.</strong> La Table des Coteaux est un restaurant entièrement fictif. Son adresse, ses horaires, sa carte, ses prix, son numéro de téléphone et son adresse e-mail ont été inventés pour les besoins de cette maquette.
+          <strong>{mentions.avertissementTitre}</strong> {avertissement}
         </p>
 
         <h3>Éditeur du site</h3>
-        <p>La Table des Coteaux — entité fictive. Adresse de démonstration&nbsp;: {adresse.rue}, {adresse.ville}. Contact&nbsp;: <a href="mailto:bonjour@latabledescoteaux.example">bonjour@latabledescoteaux.example</a>.</p>
+        <p>{editeurAvant}<a href={`mailto:${contact.email}`}>{contact.email}</a>{mentions.editeurApres}</p>
 
         <h3>Hébergement</h3>
-        <p>Ce site de démonstration est publié à titre d’exemple. Les informations d’hébergement réelles devront être ajoutées lors de la mise en ligne définitive.</p>
+        <p>{mentions.hebergeur}</p>
 
         <h3>Propriété intellectuelle</h3>
-        <p>Les textes, la charte graphique, les illustrations en CSS et les icônes de ce site ont été créés spécifiquement pour cette démonstration. Toute reproduction sans autorisation est interdite.</p>
+        <p>{mentions.proprieteIntellectuelle}</p>
 
         <h3>Données personnelles</h3>
-        <p>Ce site ne comporte ni formulaire, ni cookie, ni outil de mesure d’audience. Les liens de contact ouvrent simplement votre application de téléphone ou de messagerie&nbsp;: aucune donnée n’est enregistrée par le site.</p>
+        <p>{mentions.donneesPersonnelles}</p>
 
         <h3>Crédits</h3>
-        <p>Direction artistique et développement&nbsp;: maquette de démonstration « La Table des Coteaux ». Typographies&nbsp;: Fraunces et Manrope (Google Fonts, licence SIL Open Font License), auto-hébergées dans le dossier <code>fonts/</code> du site.</p>
+        <p>{creditsAvant} <code>{mentions.creditsDossier}</code> {mentions.creditsApres}</p>
       </div>
 
       <footer class="legal__footer">

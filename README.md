@@ -1,32 +1,56 @@
 # La Table des Coteaux
 
-Site vitrine de démonstration pour un restaurant fictif : une page unique, en HTML, CSS et JavaScript natifs, sans build ni dépendance.
+Site vitrine fictif pour un restaurant : une page unique, statique, construite avec [Astro](https://astro.build/). La carte est rendue au moment du build à partir d'un fichier JSON ; aucun JavaScript n'est nécessaire pour l'afficher.
 
-## Points clés
+## Prérequis
 
-- Mise en page mobile d'abord et accessible (navigation clavier, focus visibles, `prefers-reduced-motion`, repli sans JavaScript).
-- La carte (12 plats, prix, allergènes) est pilotée par `menu.json`. En cas d'échec de chargement, un message clair et un numéro de téléphone cliquable s'affichent.
-- Polices Fraunces et Manrope auto-hébergées dans `fonts/` (`.woff2`, licence SIL OFL 1.1) : aucune requête vers Google Fonts. Les trois fichiers visibles au-dessus de la ligne de flottaison sont préchargés, et des polices de secours aux métriques ajustées (`size-adjust`, `ascent-override`, `descent-override`) limitent les décalages de mise en page pendant le chargement (CLS).
+- Node.js ≥ 22.23.4
+- npm
 
-## Lancer le site en local
+## Commandes
 
 ```bash
-python3 -m http.server 8080
-# puis ouvrir http://127.0.0.1:8080/
+npm install        # installer les dépendances
+npm run dev        # serveur de développement → http://localhost:4321
+npm run build      # build de production → dist/
+npm run preview    # prévisualiser le build localement
 ```
 
-Un serveur local est nécessaire pour que `fetch("menu.json")` fonctionne : une ouverture directe en `file://` affiche le repli avec le numéro de téléphone.
+## Structure du projet
 
-## Structure
-
-| Fichier | Rôle |
+| Chemin | Rôle |
 | --- | --- |
-| `index.html` | Structure et contenu de la page |
-| `style.css` | Styles, variables, polices auto-hébergées et polices de secours ajustées |
-| `script.js` | Navigation mobile, animations au défilement, chargement de la carte |
-| `menu.json` | Données de la carte |
-| `fonts/` | Fichiers `.woff2` et licences OFL |
+| `src/pages/index.astro` | Page unique du site |
+| `src/layouts/BaseLayout.astro` | Gabarit HTML de base (`<head>`, polices, styles, script) |
+| `src/components/` | Une section = un composant (`Hero`, `Story`, `MenuSection`, `Hours`, `Contact`, `SiteHeader`, `SiteFooter`, etc.) + `Dish.astro` pour un plat et `MenuSection.astro` pour la carte |
+| `src/data/menu.json` | **Source de la carte** (groupes, plats, formules) |
+| `src/lib/menu.js` | Lecture et validation de la carte au build (`chargerCarte`, `validerCarte`) |
+| `src/styles/style.css` | Styles globaux |
+| `src/scripts/site.js` | Comportements côté navigateur (navigation, défilement, révélations) |
+| `public/fonts/` | Polices auto-hébergées (`.woff2`) et licences |
 
-## Déploiement
+## Modifier la carte
 
-Le site est purement statique : il peut être publié tel quel sur Netlify, Cloudflare Pages ou tout hébergement de fichiers statiques, sans étape de compilation.
+La carte se modifie dans `src/data/menu.json`. Elle est lue et validée pendant `npm run build` (via `src/lib/menu.js`) : la page HTML générée contient directement les plats et les formules, qui restent donc visibles sans JavaScript.
+
+La validation est stricte. Le build échoue avec un message clair nommant le fichier et le champ concerné dans ces cas :
+
+- fichier absent ou illisible ;
+- JSON invalide ;
+- champ manquant ou invalide (structure racine, groupe, plat ou formule, identifiant de groupe dupliqué, prix non numérique, etc.).
+
+Aucune carte vide ou partielle n'est publiée : soit le build réussit avec une carte valide, soit il échoue.
+
+## Polices
+
+Les polices Fraunces et Manrope sont auto-hébergées dans `public/fonts/` (fichiers `.woff2`). Aucune requête vers Google Fonts n'est effectuée. Les fichiers de licence SIL Open Font License 1.1 sont fournis dans le même dossier (`OFL-Fraunces.txt`, `OFL-Manrope.txt`).
+
+## Déploiement (Netlify)
+
+La configuration est définie dans `netlify.toml` :
+
+- commande de build : `npm run build`
+- dossier publié : `dist`
+- version de Node : `24`
+
+Un push sur la branche `main` déclenche le déploiement du site.

@@ -53,4 +53,4 @@ La configuration est définie dans `netlify.toml` :
 - dossier publié : `dist`
 - version de Node : `24`
 
-Une fois la branche de migration fusionnée dans `main`, un push sur `main` déclenche le déploiement du site.
+Un push sur `main` déclenche le déploiement du site.

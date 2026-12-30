@@ -1,0 +1,88 @@
+# Configuration Pages CMS (https://pagescms.org) pour la carte du restaurant.
+# Décrit le formulaire d'édition du fichier existant src/data/menu.json
+# sans modifier sa structure (mêmes clés, même ordre).
+
+content:
+  - name: carte
+    label: Carte du restaurant
+    type: file
+    path: src/data/menu.json
+    # Fichier existant uniquement : pas de création ni de suppression.
+    operations: false
+    fields:
+      - name: groupes
+        label: Groupes de plats
+        description: "Les 3 groupes sont verrouillés (ajout ou suppression via le développeur). Les plats se modifient à l'intérieur de chaque groupe."
+        type: object
+        required: true
+        list:
+          # Nombre de groupes figé à 3 : empêche d'ajouter ou de supprimer
+          # un groupe depuis Pages CMS (donc jamais de nouvel id vide).
+          min: 3
+          max: 3
+          collapsible:
+            summary: "{fields.titre}"
+        fields:
+          - name: id
+            label: Identifiant
+            description: "Identifiant technique des ancres de la carte (lecture seule)."
+            type: string
+            required: true
+            # Lecture seule : la valeur existante reste enregistrée telle quelle,
+            # le client ne peut pas la modifier.
+            readonly: true
+            pattern:
+              regex: "^[a-z0-9-]+$"
+              message: "Minuscules, chiffres et tirets uniquement (ex. : entrees)."
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: note
+            label: Note
+            type: string
+            required: true
+          - name: plats
+            label: Plats
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                summary: "{fields.nom}"
+            fields:
+              - name: nom
+                label: Nom
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: prix
+                label: Prix (€)
+                type: number
+                required: true
+                options:
+                  min: 0
+      - name: formules
+        label: Formules
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.nom}"
+        fields:
+          - name: nom
+            label: Nom
+            type: string
+            required: true
+          - name: detail
+            label: Détail
+            type: text
+            required: true
+          - name: prix
+            label: Prix (€)
+            type: number
+            required: true
+            options:
+              min: 0

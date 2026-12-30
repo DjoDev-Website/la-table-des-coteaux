@@ -11,8 +11,17 @@ const NOM_AFFICHE = 'src/data/site.json';
 /** Un texte non vide, une fois les espaces de bord retirés. */
 const estTexte = (valeur) => typeof valeur === 'string' && valeur.trim() !== '';
 
+/** Un booléen strict, sans conversion implicite de chaîne. */
+const estBooleen = (valeur) => typeof valeur === 'boolean';
+
 /** Numéro français au format « 0X XX XX XX XX ». */
 const TELEPHONE_FRANCAIS = /^0[1-9](?: [0-9]{2}){4}$/;
+
+/** Domaine réservé aux exemples : interdit sur un site réel. */
+const DOMAINE_FICTIF = /\.example\b/i;
+
+/** Champs d'identité légale obligatoires en mode réel. */
+const CHAMPS_LEGAUX_OBLIGATOIRES = ['editeur', 'responsablePublication', 'hebergeur'];
 
 /**
  * Convertit un numéro français « 0X XX XX XX XX » en lien « tel:+33X... ».
@@ -87,6 +96,10 @@ export function validerSite(site, nomAffiche = NOM_AFFICHE) {
     echouer(nomAffiche, 'la racine doit être un objet JSON');
   }
 
+  if (!estBooleen(site.demonstration)) {
+    echouer(nomAffiche, '"demonstration" doit être un booléen (true ou false)');
+  }
+
   // Identité
   verifierObjet(site.identite, 'identite', nomAffiche);
   verifierChamps(site.identite, 'identite', ['nom', 'sousTitre', 'slogan'], nomAffiche);
@@ -111,6 +124,53 @@ export function validerSite(site, nomAffiche = NOM_AFFICHE) {
   // Métadonnées SEO
   verifierObjet(site.seo, 'seo', nomAffiche);
   verifierChamps(site.seo, 'seo', ['title', 'description', 'ogTitle', 'ogDescription'], nomAffiche);
+  if (site.demonstration) {
+    verifierObjet(site.seo.demonstration, 'seo.demonstration', nomAffiche);
+    verifierChamps(
+      site.seo.demonstration,
+      'seo.demonstration',
+      ['description', 'ogTitle', 'ogDescription'],
+      nomAffiche
+    );
+  }
+
+  // Mentions légales : identité réelle (obligatoire hors démonstration) et
+  // textes communs. Les champs vides sont autorisés en démonstration.
+  verifierObjet(site.mentionsLegales, 'mentionsLegales', nomAffiche);
+  verifierChamps(
+    site.mentionsLegales,
+    'mentionsLegales',
+    ['proprieteIntellectuelle', 'donneesPersonnelles', 'creditsAvant', 'creditsDossier', 'creditsApres'],
+    nomAffiche
+  );
+  for (const champ of CHAMPS_LEGAUX_OBLIGATOIRES) {
+    if (typeof site.mentionsLegales[champ] !== 'string') {
+      echouer(nomAffiche, `"mentionsLegales.${champ}" doit être un texte`);
+    }
+  }
+  if (!site.demonstration) {
+    for (const champ of CHAMPS_LEGAUX_OBLIGATOIRES) {
+      if (!estTexte(site.mentionsLegales[champ])) {
+        echouer(
+          nomAffiche,
+          `"mentionsLegales.${champ}" est obligatoire en mode réel (demonstration: false)`
+        );
+      }
+    }
+
+    const champsSansExemple = [
+      ['contact.email', site.contact.email],
+      ...CHAMPS_LEGAUX_OBLIGATOIRES.map((champ) => [
+        `mentionsLegales.${champ}`,
+        site.mentionsLegales[champ],
+      ]),
+    ];
+    for (const [chemin, valeur] of champsSansExemple) {
+      if (DOMAINE_FICTIF.test(valeur)) {
+        echouer(nomAffiche, `"${chemin}" contient encore une valeur fictive (.example)`);
+      }
+    }
+  }
 
   // Textes éditoriaux
   verifierObjet(site.textes, 'textes', nomAffiche);
@@ -168,28 +228,63 @@ export function validerSite(site, nomAffiche = NOM_AFFICHE) {
   if (!estTexte(textes.carte.mention)) {
     echouer(nomAffiche, '"textes.carte.mention" doit être un texte non vide');
   }
+  if (site.demonstration) {
+    verifierObjet(textes.carte.demonstration, 'textes.carte.demonstration', nomAffiche);
+    verifierChamps(textes.carte.demonstration, 'textes.carte.demonstration', ['mention'], nomAffiche);
+  }
 
-  // Mentions légales
-  verifierObjet(textes.mentionsLegales, 'textes.mentionsLegales', nomAffiche);
-  verifierChamps(
-    textes.mentionsLegales,
-    'textes.mentionsLegales',
-    [
-      'avertissementTitre',
-      'avertissement',
-      'editeurAvant',
-      'editeurApres',
-      'hebergeur',
-      'proprieteIntellectuelle',
-      'donneesPersonnelles',
-      'creditsAvant',
-      'creditsDossier',
-      'creditsApres',
-    ],
-    nomAffiche
-  );
+  // Textes des mentions légales de démonstration (inutilisés en mode réel)
+  if (site.demonstration) {
+    verifierObjet(textes.mentionsLegales, 'textes.mentionsLegales', nomAffiche);
+    verifierChamps(
+      textes.mentionsLegales,
+      'textes.mentionsLegales',
+      [
+        'avertissementTitre',
+        'avertissement',
+        'editeurAvant',
+        'editeurApres',
+        'hebergeur',
+        'proprieteIntellectuelle',
+        'donneesPersonnelles',
+        'creditsAvant',
+        'creditsDossier',
+        'creditsApres',
+      ],
+      nomAffiche
+    );
+  }
 
   return site;
+}
+
+/**
+ * Retourne les métadonnées SEO effectives selon le mode du site.
+ * En démonstration, les variantes `seo.demonstration` remplacent les textes
+ * neutres ; en mode réel, les textes neutres sont utilisés tels quels.
+ * @param {object} site
+ * @returns {{ title: string, description: string, ogTitle: string, ogDescription: string }}
+ */
+export function seoActif(site) {
+  const { seo, demonstration } = site;
+  const source = demonstration ? { ...seo, ...seo.demonstration } : seo;
+
+  return {
+    title: seo.title,
+    description: source.description,
+    ogTitle: source.ogTitle,
+    ogDescription: source.ogDescription,
+  };
+}
+
+/**
+ * Retourne la mention affichée sous la carte selon le mode du site.
+ * @param {object} site
+ * @returns {string}
+ */
+export function mentionCarte(site) {
+  const { carte } = site.textes;
+  return site.demonstration ? carte.demonstration.mention : carte.mention;
 }
 
 /**

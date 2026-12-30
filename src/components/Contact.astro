@@ -50,9 +50,11 @@ const { contact: textesContact } = site.textes;
       </a>
     </div>
 
-    <p class="contact__note" data-reveal>
-      <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
-      Coordonnées fictives, créées pour ce site de démonstration.
-    </p>
+    {site.demonstration && (
+      <p class="contact__note" data-reveal>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-spark"></use></svg>
+        Coordonnées fictives, créées pour ce site de démonstration.
+      </p>
+    )}
   </div>
 </section>

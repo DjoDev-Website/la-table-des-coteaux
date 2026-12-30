@@ -1,4 +1,5 @@
 {
+  "demonstration": true,
   "identite": {
     "nom": "La Table des Coteaux",
     "sousTitre": "Hautvillers · Champagne",
@@ -17,9 +18,24 @@
   },
   "seo": {
     "title": "La Table des Coteaux — Restaurant de saison en Champagne",
-    "description": "La Table des Coteaux, restaurant fictif à Hautvillers en Champagne : cuisine de saison, carte et prix, horaires, adresse et contact. Site de démonstration.",
-    "ogTitle": "La Table des Coteaux — Restaurant fictif en Champagne",
-    "ogDescription": "Une table de saison au cœur des vignes champenoises. Site de démonstration."
+    "description": "La Table des Coteaux, restaurant de saison à Hautvillers en Champagne : cuisine de saison, carte et prix, horaires, adresse et contact.",
+    "ogTitle": "La Table des Coteaux — Restaurant de saison en Champagne",
+    "ogDescription": "Une table de saison au cœur des vignes champenoises.",
+    "demonstration": {
+      "description": "La Table des Coteaux, restaurant fictif à Hautvillers en Champagne : cuisine de saison, carte et prix, horaires, adresse et contact. Site de démonstration.",
+      "ogTitle": "La Table des Coteaux — Restaurant fictif en Champagne",
+      "ogDescription": "Une table de saison au cœur des vignes champenoises. Site de démonstration."
+    }
+  },
+  "mentionsLegales": {
+    "editeur": "",
+    "responsablePublication": "",
+    "hebergeur": "",
+    "proprieteIntellectuelle": "Les textes, la charte graphique, les illustrations en CSS et les icônes de ce site sont protégés. Toute reproduction sans autorisation est interdite.",
+    "donneesPersonnelles": "Ce site ne comporte ni formulaire, ni cookie, ni outil de mesure d’audience. Les liens de contact ouvrent simplement votre application de téléphone ou de messagerie : aucune donnée n’est enregistrée par le site.",
+    "creditsAvant": "Site vitrine de {nom}. Typographies : Fraunces et Manrope (Google Fonts, licence SIL Open Font License), auto-hébergées dans le dossier",
+    "creditsDossier": "fonts/",
+    "creditsApres": "du site."
   },
   "textes": {
     "entete": {
@@ -88,7 +104,10 @@
         "fin": ""
       },
       "intro": "Une carte courte, qui change au fil des récoltes. Prix nets, service compris.",
-      "mention": "Carte fictive, renouvelée à chaque saison."
+      "mention": "Carte renouvelée à chaque saison.",
+      "demonstration": {
+        "mention": "Carte fictive, renouvelée à chaque saison."
+      }
     },
     "horaires": {
       "eyebrow": "Horaires & adresse",

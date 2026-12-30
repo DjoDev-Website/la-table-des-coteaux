@@ -1,11 +1,11 @@
 ---
 import { chargerInfos } from '../lib/infos.js';
 import { chargerSite } from '../lib/site.js';
+import HeroIllustration from './HeroIllustration.astro';
 const { horaires } = chargerInfos();
 const site = chargerSite();
 const { identite } = site;
 const { hero } = site.textes;
-const { illustration } = hero;
 ---
 <!-- Hero.astro -->
 <section class="hero" id="accueil" aria-labelledby="hero-title">
@@ -47,31 +47,7 @@ const { illustration } = hero;
       </p>
     </div>
 
-    <!-- Illustration 100 % CSS : une arche de vignes au coucher du soleil -->
-    <div class="hero__visual">
-      <div class="hero__art" role="img" aria-label={illustration.ariaLabel}>
-        <div class="hero__arch" aria-hidden="true">
-          <span class="hero__stars"></span>
-          <span class="hero__sun"></span>
-          <span class="hero__hill hero__hill--back"></span>
-          <span class="hero__hill hero__hill--mid"></span>
-          <span class="hero__hill hero__hill--front"></span>
-        </div>
-        <div class="hero__seal" aria-hidden="true">
-          <span>{illustration.sceauLabel}</span>
-          <strong>{illustration.sceauAnnee}</strong>
-          <span>{illustration.sceauLieu}</span>
-        </div>
-        <div class="hero__note" aria-hidden="true">
-          <span class="hero__note-kicker">{illustration.noteKicker}</span>
-          <span class="hero__note-title">{illustration.noteTitre}</span>
-        </div>
-      </div>
-      <p class="hero__caption">
-        <span class="hero__caption-line" aria-hidden="true"></span>
-        {illustration.legende}
-      </p>
-    </div>
+    <HeroIllustration />
   </div>
 
   <a class="hero__scroll" href="#histoire" aria-label="Faire défiler jusqu’à notre histoire">

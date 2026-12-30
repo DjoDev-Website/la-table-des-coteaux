@@ -1,9 +1,11 @@
 ---
 import { chargerCarte, formatPrix } from '../lib/menu.js';
-import { chargerSite } from '../lib/site.js';
+import { chargerSite, mentionCarte } from '../lib/site.js';
 import Dish from './Dish.astro';
 const { groupes, formules } = chargerCarte();
-const { carte } = chargerSite().textes;
+const site = chargerSite();
+const { carte } = site.textes;
+const mention = mentionCarte(site);
 ---
 
 <section class="section section--dark menu" id="carte" aria-labelledby="carte-titre">
@@ -49,6 +51,6 @@ const { carte } = chargerSite().textes;
       </div>
     </div>
 
-    <p class="menu__disclaimer">{carte.mention}</p>
+    <p class="menu__disclaimer">{mention}</p>
   </div>
 </section>

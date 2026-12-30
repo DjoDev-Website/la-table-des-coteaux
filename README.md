@@ -1,6 +1,8 @@
 # La Table des Coteaux
 
-Site vitrine fictif pour un restaurant : une page unique, statique, construite avec [Astro](https://astro.build/). La carte est rendue au moment du build à partir d'un fichier JSON ; aucun JavaScript n'est nécessaire pour l'afficher.
+Modèle de site vitrine pour un restaurant : une page unique, statique, construite avec [Astro](https://astro.build/). La carte est rendue au moment du build à partir d'un fichier JSON ; aucun JavaScript n'est nécessaire pour l'afficher.
+
+Le site livré par défaut est une démonstration (`"demonstration": true` dans `src/data/site.json`). Le même modèle sert à créer le site d'un vrai client en passant ce booléen à `false` et en renseignant ses informations réelles.
 
 ## Prérequis
 
@@ -21,15 +23,51 @@ npm run preview    # prévisualiser le build localement
 | Chemin | Rôle |
 | --- | --- |
 | `src/pages/index.astro` | Page unique du site |
-| `src/layouts/BaseLayout.astro` | Gabarit HTML de base (`<head>`, polices, styles, script) |
-| `src/components/` | Une section = un composant (`Hero`, `Story`, `Hours`, `Contact`, `SiteHeader`, `SiteFooter`, etc.) + `Dish.astro` pour un plat et `MenuSection.astro` pour la carte |
+| `src/layouts/BaseLayout.astro` | Gabarit HTML de base (`<head>`, polices, styles, script, variables du thème) |
+| `src/components/` | Une section = un composant (`Hero`, `Story`, `Hours`, `Contact`, `SiteHeader`, `SiteFooter`, etc.) + `Dish.astro` pour un plat, `MenuSection.astro` pour la carte et `HeroIllustration.astro` pour l'illustration du hero |
+| `src/data/site.json` | **Source de l'identité, des contacts, des textes, du SEO et des mentions légales** |
+| `src/lib/site.js` | Lecture, validation et sélection des contenus selon le mode (`chargerSite`, `validerSite`, `seoActif`, `mentionCarte`, `formaterLienTelephone`) |
+| `src/data/theme.json` | **Source des couleurs, des rôles du logo et du favicon, et du `theme-color`** |
+| `src/lib/theme.js` | Lecture et validation du thème, génération des variables CSS, du favicon et des couleurs du logo |
 | `src/data/menu.json` | **Source de la carte** (groupes, plats, formules) |
 | `src/lib/menu.js` | Lecture et validation de la carte au build (`chargerCarte`, `validerCarte`) |
 | `src/data/infos.json` | **Source des horaires et de l'adresse** (accueil, contact, mentions légales) |
 | `src/lib/infos.js` | Lecture et validation des horaires et de l'adresse au build (`chargerInfos`, `validerInfos`) |
-| `src/styles/style.css` | Styles globaux |
+| `src/styles/style.css` | Styles globaux (aucune couleur en dur : tout vient de `theme.json`) |
 | `src/scripts/site.js` | Comportements côté navigateur (navigation, défilement, révélations) |
 | `public/fonts/` | Polices auto-hébergées (`.woff2`) et licences |
+
+## Créer le site d'un nouveau client
+
+Suivre la checklist dans l'ordre, sur une branche dédiée créée depuis `modele` (ne pas travailler directement sur `main`) :
+
+- [ ] **Repartir du modèle** : créer la branche du client, puis installer les dépendances avec `npm install`.
+- [ ] **Renseigner l'identité et les contacts** dans `src/data/site.json` : `identite`, `contact` (téléphone au format `0X XX XX XX XX`), `seo`, `textes`.
+- [ ] **Passer en mode réel** : mettre `"demonstration": false` dans `src/data/site.json`. Toutes les mentions de démonstration (en-tête, contact, pied de page, SEO, mention de la carte et fenêtre des mentions légales) disparaissent du site rendu.
+- [ ] **Remplacer l'adresse e-mail fictive** de `contact.email` : aucun domaine `.example` ne doit rester.
+- [ ] **Remplir les mentions légales réelles** dans `src/data/site.json` → `mentionsLegales` :
+  - `editeur` : raison sociale, adresse et contact de l'éditeur du site ;
+  - `responsablePublication` : nom et qualité du responsable de la publication ;
+  - `hebergeur` : nom et adresse de l'hébergeur.
+  Ces trois champs sont vides par défaut : aucune information légale inventée n'est fournie. Adapter aussi si besoin `proprieteIntellectuelle`, `donneesPersonnelles`, `creditsAvant`, `creditsDossier` et `creditsApres`.
+- [ ] **Mettre à jour l'adresse et les horaires** dans `src/data/infos.json`.
+- [ ] **Mettre à jour la carte** dans `src/data/menu.json` (ou via Pages CMS).
+- [ ] **Adapter le thème** dans `src/data/theme.json` : couleurs, rôles du logo et du favicon, `theme-color`. Le CSS, le logo et le favicon suivent automatiquement ces valeurs.
+- [ ] **Vérifier l'illustration du hero** dans `src/components/HeroIllustration.astro` (variante `vignes` par défaut) et l'adapter si le client n'est pas un domaine viticole.
+- [ ] **Lancer `npm run build`** : le build doit réussir. En mode réel, il échoue avec un message explicite si `editeur`, `responsablePublication` ou `hebergeur` manque, ou s'il reste une valeur fictive en `.example`.
+- [ ] **Contrôler le rendu** avec `npm run preview` aux largeurs mobile, tablette et ordinateur, puis vérifier que `dist/index.html` ne contient plus « démonstration », « fictif » ni `.example`.
+- [ ] **Configurer le déploiement et le CMS** : Netlify (`netlify.toml`), Pages CMS (`.pages.yml` n'expose que `menu.json` et `infos.json` ; `site.json` et `theme.json` restent réservés au développeur), puis pousser sur `main`.
+
+## Mode démonstration et mentions légales
+
+Le booléen `demonstration`, en tête de `src/data/site.json`, pilote tout le contenu de démonstration :
+
+- `true` (valeur du modèle) : le site de démonstration actuel est rendu à l'identique, avec ses mentions fictives.
+- `false` : ces mentions ne sont plus rendues. Le site utilise les textes neutres (`seo.description`, `seo.ogTitle`, `seo.ogDescription`, `textes.carte.mention`) et les mentions légales réelles de `mentionsLegales`.
+
+Les variantes propres à la démonstration sont isolées dans `seo.demonstration`, `textes.carte.demonstration` et `textes.mentionsLegales` ; elles ne sont lues que lorsque `demonstration` vaut `true` et peuvent être ignorées en mode réel.
+
+En mode réel, `validerSite` (dans `src/lib/site.js`) refuse le build si l'un des trois champs obligatoires est vide ou s'il contient encore `.example`, y compris dans `contact.email`. Aucune valeur légale par défaut n'est inventée.
 
 ## Modifier la carte
 
@@ -45,7 +83,7 @@ Aucune carte vide ou partielle n'est publiée : soit le build réussit avec une 
 
 ## Modifier la carte via Pages CMS
 
-La carte peut aussi être modifiée sans toucher au JSON, via [Pages CMS](https://pagescms.org), un CMS Git-based : chaque sauvegarde crée un commit sur GitHub, puis Netlify redéploie le site. La configuration se trouve dans `.pages.yml` (racine du dépôt) et décrit le formulaire du fichier `src/data/menu.json`.
+La carte peut aussi être modifiée sans toucher au JSON, via [Pages CMS](https://pagescms.org), un CMS Git-based : chaque sauvegarde crée un commit sur GitHub, puis Netlify redéploie le site. La configuration se trouve dans `.pages.yml` (racine du dépôt) et décrit les formulaires des fichiers `src/data/menu.json` et `src/data/infos.json`.
 
 Mise en place (une seule fois) :
 

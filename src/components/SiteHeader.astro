@@ -25,7 +25,9 @@ const telephoneLien = formaterLienTelephone(contact.telephone);
       <div class="nav__aside">
         <p class="nav__aside-title">{site.textes.entete.asideTitre}</p>
         <a class="nav__phone" href={telephoneLien}>{contact.telephone}</a>
-        <p class="nav__aside-note">Coordonnées fictives — site de démonstration</p>
+        {site.demonstration && (
+          <p class="nav__aside-note">Coordonnées fictives — site de démonstration</p>
+        )}
       </div>
     </nav>
 

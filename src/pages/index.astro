@@ -9,16 +9,16 @@ import Hours from '../components/Hours.astro';
 import Contact from '../components/Contact.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LegalDialog from '../components/LegalDialog.astro';
-import { chargerSite } from '../lib/site.js';
+import { chargerSite, seoActif } from '../lib/site.js';
 
-const { seo } = chargerSite();
+const { title, description, ogTitle, ogDescription } = seoActif(chargerSite());
 ---
 
 <BaseLayout
-  title={seo.title}
-  description={seo.description}
-  ogTitle={seo.ogTitle}
-  ogDescription={seo.ogDescription}
+  title={title}
+  description={description}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
 >
   <SiteHeader />
   <main id="contenu">

@@ -30,7 +30,9 @@ const { identite } = site;
 
   <div class="container site-footer__bottom">
     <p>
-      © <span id="annee">2026</span> {identite.nom} — <strong>Site de démonstration</strong>. Toutes les informations (adresse, horaires, carte, prix, coordonnées) sont fictives.
+      © <span id="annee">2026</span> {identite.nom}{site.demonstration && (
+        <> — <strong>Site de démonstration</strong>. Toutes les informations (adresse, horaires, carte, prix, coordonnées) sont fictives.</>
+      )}{!site.demonstration && '.'}
     </p>
     <div class="site-footer__actions">
       <button class="legal-link" type="button" data-open-legal>Mentions légales</button>

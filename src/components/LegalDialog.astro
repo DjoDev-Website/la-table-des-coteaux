@@ -3,19 +3,26 @@ import { chargerInfos } from '../lib/infos.js';
 import { chargerSite } from '../lib/site.js';
 const { adresse } = chargerInfos();
 const site = chargerSite();
-const { identite, contact } = site;
+const { identite, contact, demonstration, mentionsLegales } = site;
 const mentions = site.textes.mentionsLegales;
 
 /** Remplace les jetons `{cle}` d'un texte par les valeurs fournies. */
 const remplacer = (texte, valeurs) =>
   texte.replace(/\{(\w+)\}/g, (jeton, cle) => valeurs[cle] ?? jeton);
 
-const avertissement = remplacer(mentions.avertissement, { nom: identite.nom });
-const editeurAvant = remplacer(mentions.editeurAvant, {
-  nom: identite.nom,
-  adresse: `${adresse.rue}, ${adresse.ville}`,
-});
-const creditsAvant = remplacer(mentions.creditsAvant, { nom: identite.nom });
+const avertissement = demonstration
+  ? remplacer(mentions.avertissement, { nom: identite.nom })
+  : '';
+const editeurAvant = demonstration
+  ? remplacer(mentions.editeurAvant, {
+      nom: identite.nom,
+      adresse: `${adresse.rue}, ${adresse.ville}`,
+    })
+  : '';
+const creditsAvantDemonstration = demonstration
+  ? remplacer(mentions.creditsAvant, { nom: identite.nom })
+  : '';
+const creditsAvantReel = remplacer(mentionsLegales.creditsAvant, { nom: identite.nom });
 ---
 <!-- LegalDialog.astro -->
 <dialog class="legal" id="mentions-legales" aria-labelledby="legal-titre">
@@ -30,24 +37,48 @@ const creditsAvant = remplacer(mentions.creditsAvant, { nom: identite.nom });
       </header>
 
       <div class="legal__body">
-        <p class="legal__callout">
-          <strong>{mentions.avertissementTitre}</strong> {avertissement}
-        </p>
+        {demonstration ? (
+          <>
+            <p class="legal__callout">
+              <strong>{mentions.avertissementTitre}</strong> {avertissement}
+            </p>
 
-        <h3>Éditeur du site</h3>
-        <p>{editeurAvant}<a href={`mailto:${contact.email}`}>{contact.email}</a>{mentions.editeurApres}</p>
+            <h3>Éditeur du site</h3>
+            <p>{editeurAvant}<a href={`mailto:${contact.email}`}>{contact.email}</a>{mentions.editeurApres}</p>
 
-        <h3>Hébergement</h3>
-        <p>{mentions.hebergeur}</p>
+            <h3>Hébergement</h3>
+            <p>{mentions.hebergeur}</p>
 
-        <h3>Propriété intellectuelle</h3>
-        <p>{mentions.proprieteIntellectuelle}</p>
+            <h3>Propriété intellectuelle</h3>
+            <p>{mentions.proprieteIntellectuelle}</p>
 
-        <h3>Données personnelles</h3>
-        <p>{mentions.donneesPersonnelles}</p>
+            <h3>Données personnelles</h3>
+            <p>{mentions.donneesPersonnelles}</p>
 
-        <h3>Crédits</h3>
-        <p>{creditsAvant} <code>{mentions.creditsDossier}</code> {mentions.creditsApres}</p>
+            <h3>Crédits</h3>
+            <p>{creditsAvantDemonstration} <code>{mentions.creditsDossier}</code> {mentions.creditsApres}</p>
+          </>
+        ) : (
+          <>
+            <h3>Éditeur du site</h3>
+            <p>{mentionsLegales.editeur}</p>
+
+            <h3>Responsable de la publication</h3>
+            <p>{mentionsLegales.responsablePublication}</p>
+
+            <h3>Hébergement</h3>
+            <p>{mentionsLegales.hebergeur}</p>
+
+            <h3>Propriété intellectuelle</h3>
+            <p>{mentionsLegales.proprieteIntellectuelle}</p>
+
+            <h3>Données personnelles</h3>
+            <p>{mentionsLegales.donneesPersonnelles}</p>
+
+            <h3>Crédits</h3>
+            <p>{creditsAvantReel} <code>{mentionsLegales.creditsDossier}</code> {mentionsLegales.creditsApres}</p>
+          </>
+        )}
       </div>
 
       <footer class="legal__footer">

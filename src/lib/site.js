@@ -11,6 +11,23 @@ const NOM_AFFICHE = 'src/data/site.json';
 /** Un texte non vide, une fois les espaces de bord retirés. */
 const estTexte = (valeur) => typeof valeur === 'string' && valeur.trim() !== '';
 
+/** Numéro français au format « 0X XX XX XX XX ». */
+const TELEPHONE_FRANCAIS = /^0[1-9](?: [0-9]{2}){4}$/;
+
+/**
+ * Convertit un numéro français « 0X XX XX XX XX » en lien « tel:+33X... ».
+ * Lève une erreur si le format n'est pas respecté.
+ * @param {string} telephone
+ * @returns {string}
+ */
+export function formaterLienTelephone(telephone) {
+  if (typeof telephone !== 'string' || !TELEPHONE_FRANCAIS.test(telephone)) {
+    throw new Error('Téléphone invalide : attendu au format "0X XX XX XX XX".');
+  }
+
+  return `tel:+33${telephone.replaceAll(' ', '').slice(1)}`;
+}
+
 /** Un objet JSON : ni null, ni tableau, ni primitive. */
 const estObjet = (valeur) => valeur !== null && typeof valeur === 'object' && !Array.isArray(valeur);
 
@@ -81,11 +98,11 @@ export function validerSite(site, nomAffiche = NOM_AFFICHE) {
   verifierChamps(
     site.contact,
     'contact',
-    ['telephone', 'telephoneLien', 'email', 'noteGroupes', 'delaiReponse'],
+    ['telephone', 'email', 'noteGroupes', 'delaiReponse'],
     nomAffiche
   );
-  if (!/^tel:\+?[0-9]+$/.test(site.contact.telephoneLien)) {
-    echouer(nomAffiche, '"contact.telephoneLien" doit ressembler à "tel:+33123456789"');
+  if (!TELEPHONE_FRANCAIS.test(site.contact.telephone)) {
+    echouer(nomAffiche, '"contact.telephone" doit respecter le format "0X XX XX XX XX"');
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contact.email)) {
     echouer(nomAffiche, '"contact.email" doit être une adresse e-mail valide');

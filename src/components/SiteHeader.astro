@@ -1,7 +1,8 @@
 ---
-import { chargerSite } from '../lib/site.js';
+import { chargerSite, formaterLienTelephone } from '../lib/site.js';
 const site = chargerSite();
 const { identite, contact } = site;
+const telephoneLien = formaterLienTelephone(contact.telephone);
 ---
 <!-- SiteHeader.astro -->
 <header class="site-header" id="entete">
@@ -23,13 +24,13 @@ const { identite, contact } = site;
       </ul>
       <div class="nav__aside">
         <p class="nav__aside-title">{site.textes.entete.asideTitre}</p>
-        <a class="nav__phone" href={contact.telephoneLien}>{contact.telephone}</a>
+        <a class="nav__phone" href={telephoneLien}>{contact.telephone}</a>
         <p class="nav__aside-note">Coordonnées fictives — site de démonstration</p>
       </div>
     </nav>
 
     <!-- Appel direct : visible sur mobile (à côté du burger) et sur ordinateur (à droite des liens) -->
-    <a class="btn btn--primary header-cta" href={contact.telephoneLien} aria-label={`Réserver une table — appeler le ${contact.telephone}`}>
+    <a class="btn btn--primary header-cta" href={telephoneLien} aria-label={`Réserver une table — appeler le ${contact.telephone}`}>
       <svg class="icon btn__icon header-cta__icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>
       <span>Réserver</span>
     </a>

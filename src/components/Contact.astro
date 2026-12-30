@@ -1,9 +1,10 @@
 ---
 import { chargerInfos } from '../lib/infos.js';
-import { chargerSite } from '../lib/site.js';
+import { chargerSite, formaterLienTelephone } from '../lib/site.js';
 const { horaires } = chargerInfos();
 const site = chargerSite();
 const { identite, contact } = site;
+const telephoneLien = formaterLienTelephone(contact.telephone);
 const { contact: textesContact } = site.textes;
 ---
 <!-- Contact.astro -->
@@ -18,7 +19,7 @@ const { contact: textesContact } = site.textes;
     </header>
 
     <div class="contact__grid">
-      <a class="contact-card contact-card--phone" href={contact.telephoneLien} data-reveal aria-label={`Appeler ${identite.nom} au ${contact.telephone}`}>
+      <a class="contact-card contact-card--phone" href={telephoneLien} data-reveal aria-label={`Appeler ${identite.nom} au ${contact.telephone}`}>
         <span class="contact-card__top">
           <span class="contact-card__kicker">Par téléphone</span>
           <span class="contact-card__arrow" aria-hidden="true">

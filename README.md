@@ -126,3 +126,27 @@ La configuration est définie dans `netlify.toml` :
 - version de Node : `24`
 
 Un push sur `main` du dépôt client déclenche le déploiement de son propre site Netlify.
+
+## Sécurité et dépendances
+
+### Surcharges npm (`overrides`) temporaires
+
+`package.json` contient un bloc `overrides` qui force des versions corrigées de dépendances transitives d'Astro/SVGO :
+
+```json
+"overrides": {
+  "css-select": "^7.0.0",
+  "css-what": "^8.1.0",
+  "domutils": "^4.2.0"
+}
+```
+
+Ces surcharges sont nécessaires car `astro@7.5.4` dépend de `svgo@4.1.0`, qui embarque des versions vulnérables de `css-select`, `css-what` et `domutils` (alertes `npm audit`). Elles ne concernent que la chaîne de build (optimisation SVG), pas le code envoyé aux visiteurs, mais elles permettent de garder `npm audit` propre sans rétrograder Astro via `npm audit fix --force`.
+
+**À retirer dès qu'Astro/SVGO auront publié des versions intégrant ces correctifs** : mettre à jour Astro et SVGO, supprimer le bloc `overrides`, relancer `npm install`, vérifier que `npm audit` reste à 0 vulnérabilité et que `npm run build` passe. Ne jamais utiliser `npm audit fix --force` sur ce projet : il rétrograde Astro vers une version majeure antérieure cassante.
+
+### En-têtes de sécurité et Content-Security-Policy
+
+`netlify.toml` définit des en-têtes appliqués à toutes les réponses (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cross-Origin-Opener-Policy`). La CSP actuelle autorise uniquement les ressources auto-hébergées (`default-src 'self'`), `data:` pour le favicon et `'unsafe-inline'` pour les styles et le script inline de thème.
+
+**La CSP doit être adaptée si on ajoute un service externe** (vidéo YouTube, carte Google Maps/OpenStreetMap, formulaire externe, outil de statistiques, etc.) : ajouter les domaines nécessaires dans les directives concernées (`frame-src`, `img-src`, `script-src`, `connect-src`, `form-action`…) et vérifier que le site continue de fonctionner sans erreur dans la console du navigateur.
